@@ -26,7 +26,7 @@ interface Props {
   /** Readings of the last 6 h, oldest first */
   history: StationReading[];
   /** Hourly forecast wind of the spot, drawn over the real wind */
-  forecast: ForecastPoint[];
+  forecast?: ForecastPoint[];
   aspectRatio?: number;
   /** Larger text, for the full-screen view */
   big?: boolean;
@@ -69,7 +69,7 @@ export const StationWindChart = memo(function StationWindChart({ history, foreca
           borderColor: '#ff8c00', borderDash: [5, 3],
           fill: false, tension: 0.35, pointRadius: 0, borderWidth: 1.4,
         },
-        {
+        ...(forecast ? [{
           label: t('station.forecastSeries', { unit: unitLabel }),
           data: keys.map(k => {
             const kmh = forecastAt(forecast, k + BUCKET_MS / 2);
@@ -77,7 +77,7 @@ export const StationWindChart = memo(function StationWindChart({ history, foreca
           }),
           borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,.08)',
           fill: false, tension: 0.35, pointRadius: 0, borderWidth: 2, spanGaps: false,
-        },
+        }] : []),
       ],
     };
   }, [history, forecast, unit, unitLabel, locale, t]);

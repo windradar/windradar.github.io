@@ -16,6 +16,7 @@ import { WhatsAppShareModal } from '@/components/WhatsAppShareModal';
 import { FavoritesButton } from '@/components/FavoritesButton';
 import { FavoritesPanel } from '@/components/FavoritesPanel';
 import { LiveStationCard } from '@/components/LiveStationCard';
+import { StationWindChart } from '@/components/StationWindChart';
 import { StationHistoryCard } from '@/components/StationHistoryCard';
 import { StationStatsCard } from '@/components/StationStatsCard';
 import { useLiveStations, useNow, useStationDayStats, useStationHistory } from '@/hooks/useStations';
@@ -660,10 +661,13 @@ export default function Index() {
               color={windColor(top.ws)}
             />
             <RecommendedGearCard windKmh={top.ws} gustKmh={top.gustKmh} />
-            <NowCard label={t('index.waveCard')} value={cardData.wh ? cardData.wh.toFixed(1) : '—'} unit="m" sub={t('index.swell', { value: cardData.swh !== null ? cardData.swh.toFixed(1) + ' m' : '—' })} color={waveColor(cardData.wh)} />
+            <SeaSkyCard
+              waveM={cardData.wh} swellM={cardData.swh} code={cardData.code}
+              uv={top.uv} precip={top.prec} isReal={top.isReal}
+            />
             <m.div
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:p-5"
+              className="relative col-span-2 flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:col-span-1 sm:p-5"
             >
               <div className="absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent opacity-30" />
               <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t('index.tempCard')}</div>
@@ -692,14 +696,15 @@ export default function Index() {
                 </div>
               )}
             </m.div>
-            <NowCard
-              label={t('index.weatherCard')} value={WX_ICON[cardData.code] || '🌡️'} isEmoji
-              sub={`${t(`wmo.${cardData.code}`)}${top.uv !== null ? ` · UV ${top.uv.toFixed(0)}` : ''}`}
-            />
-            <NowCard
-              label={t('index.precipCard')} value={top.prec.toFixed(1)}
-              unit={top.isReal ? 'mm/h' : 'mm'} sub={top.isReal ? t('station.rainNow') : t('index.lastHour')}
-            />
+            {liveStation && (
+              <div className="relative col-span-2 flex min-h-[140px] min-w-0 flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 sm:col-span-1 lg:col-span-2">
+                <div className="absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent opacity-30" />
+                <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t('index.windChartCard')}</div>
+                {stationHistory.filter(r => r.wind_speed_kn !== null).length > 1
+                  ? <StationWindChart history={stationHistory} aspectRatio={3} />
+                  : <div className="text-sm text-muted-foreground">{t('station.statsNoData')}</div>}
+              </div>
+            )}
             <div className="col-span-2 sm:col-span-3 lg:col-span-4">
               <WeekForecastChart wx={wx} mar={mar} wxDetail={wxDetail} selectedTime={selI !== undefined ? selectedTime : null} onSelectTime={handleSelectTime} />
             </div>
@@ -936,7 +941,6 @@ function WindWidget({ ws, wd, wg, wsMin, color, extra }: {
   ws: number; wd: number; wg: number; wsMin: number | null; color: string; extra?: string | null;
 }) {
   const { t } = useTranslation();
-  const wi = windInfo(wd);
   const unit = useWindUnit();
   const unitLabel = WIND_UNIT_LABEL[unit];
   const avg = formatWind(windFromKmh(ws, unit), unit);
@@ -949,54 +953,75 @@ function WindWidget({ ws, wd, wg, wsMin, color, extra }: {
       className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:p-5"
     >
       <div className="absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent opacity-30" />
-      <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">{t('index.windCard')}</div>
-      <div className="flex items-center gap-3 sm:gap-4">
-        <svg viewBox="0 0 60 60" className="h-14 w-14 flex-shrink-0 sm:h-16 sm:w-16 lg:h-20 lg:w-20">
-          <circle cx={30} cy={30} r={27} stroke={color} strokeWidth="1" fill="none" strokeOpacity="0.2" />
-          <g transform="translate(30,30)">
-            <m.g
-              initial={{ rotate: 0 }}
-              animate={{ rotate: wd + 180 }}
-              transition={{ type: 'spring', stiffness: 60, damping: 15 }}
-              style={{ transformOrigin: '0px 0px' }}
-            >
-              <line x1={0} y1={18} x2={0} y2={-16} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-              <polygon points="0,-24 -6,-13 6,-13" fill={color} />
-              <line x1={-5} y1={20} x2={5} y2={20} stroke={color} strokeWidth="2" strokeLinecap="round" />
-            </m.g>
-          </g>
-        </svg>
-        <div className="min-w-0 flex-1">
+      <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t('index.windCard')}</div>
+      <div className="flex items-end gap-3 sm:gap-5">
+        <div>
+          <div className="mb-0.5 text-xs uppercase tracking-wide text-muted-foreground/60">{t('index.windLabel')}</div>
           <div className="font-display text-3xl font-bold leading-none sm:text-4xl lg:text-5xl" style={{ color }}>
-            {avg}<span className="ml-1 text-sm font-normal text-muted-foreground sm:text-base">{unitLabel}</span>
+            {avg}<span className="ml-0.5 text-sm font-normal text-muted-foreground sm:text-base"> {unitLabel}</span>
           </div>
-          <div className="mt-1.5 text-sm font-medium text-foreground/80 sm:text-base">{wi.short} · {Math.round(wd)}°</div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground sm:text-sm">
-            <span>↑ {gust} {unitLabel}</span>
-            {min !== null && <span>↓ {min} {unitLabel}</span>}
-            {extra && <span>{extra}</span>}
+        </div>
+        <span className="mb-1.5 text-xl text-muted-foreground/40">·</span>
+        <div>
+          <div className="mb-0.5 text-xs uppercase tracking-wide text-muted-foreground/60">{t('station.gust')}</div>
+          <div className="font-display text-3xl font-bold leading-none sm:text-4xl lg:text-5xl" style={{ color }}>
+            {gust}<span className="ml-0.5 text-sm font-normal text-muted-foreground sm:text-base"> {unitLabel}</span>
           </div>
         </div>
       </div>
+      <div className="mt-2 text-sm text-muted-foreground">
+        {t('index.directionLabel')}: <span className="font-mono text-foreground">{windInfo(wd).short} · {t(`wind.names.${windIndex(wd)}`)}</span>
+      </div>
+      {(min !== null || extra) && (
+        <div className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground sm:text-sm">
+          {min !== null && <span>↓ {min} {unitLabel}</span>}
+          {extra && <span>{extra}</span>}
+        </div>
+      )}
     </m.div>
   );
 }
 
-function NowCard({ label, value, unit, sub, color, highlight, isEmoji }: {
-  label: string; value: string; unit?: string; sub?: string; color?: string; highlight?: boolean; isEmoji?: boolean;
+function SeaSkyCard({ waveM, swellM, code, uv, precip, isReal }: {
+  waveM: number | null; swellM: number | null; code: number; uv: number | null; precip: number; isReal: boolean;
 }) {
+  const { t } = useTranslation();
+  const label = 'mb-0.5 text-xs uppercase tracking-wide text-muted-foreground/60';
+  const value = 'font-display text-3xl font-bold leading-none';
+  const unit = 'ml-0.5 text-sm font-normal text-muted-foreground';
   return (
     <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:p-5"
+      className="relative col-span-2 flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:col-span-1 sm:p-5"
     >
-      <div className={`absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent ${highlight ? 'opacity-100' : 'opacity-30'}`} />
-      <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{label}</div>
-      <div className={`font-display font-bold leading-none ${isEmoji ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl lg:text-5xl'}`} style={color ? { color } : undefined}>
-        {value}{unit && <span className="text-sm font-normal text-muted-foreground sm:text-base"> {unit}</span>}
+      <div className="absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent opacity-30" />
+      <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t('index.seaSkyCard')}</div>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <div className={label}>{t('index.waveShort')}</div>
+          <div className={value} style={{ color: waveColor(waveM) }}>
+            {waveM ? waveM.toFixed(1) : '—'}<span className={unit}> m</span>
+          </div>
+        </div>
+        <div>
+          <div className={label}>{t('index.skyShort')}</div>
+          <div className={value} role="img" aria-label={t(`wmo.${code}`)}>{WX_ICON[code] || '🌡️'}</div>
+        </div>
+        <div>
+          <div className={label}>{t('index.rainShort')}</div>
+          <div className={value}>
+            {precip.toFixed(1)}<span className={unit}> {isReal ? 'mm/h' : 'mm'}</span>
+          </div>
+        </div>
       </div>
-      {sub && <div className="mt-2 text-xs text-muted-foreground sm:text-sm">{sub}</div>}
+      <div className="mt-2 text-sm text-muted-foreground">
+        {t(`wmo.${code}`)}{uv !== null && ` · UV ${uv.toFixed(0)}`}
+      </div>
+      <div className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+        {t('index.swell', { value: swellM !== null ? swellM.toFixed(1) + ' m' : '—' })}
+        {' · '}{t('index.rainShort')}: {isReal ? t('station.rainNow') : t('index.lastHour').toLowerCase()}
+      </div>
     </m.div>
   );
 }

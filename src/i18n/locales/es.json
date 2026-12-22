@@ -596,6 +596,13 @@
   "index": {
     "bigDay": "Big Day",
     "bigDayAt": "Big Day en {{name}}",
+    "windLabel": "Viento",
+    "directionLabel": "Dirección",
+    "seaSkyCard": "🌊 Mar y cielo",
+    "waveShort": "Ola",
+    "skyShort": "Cielo",
+    "rainShort": "Lluvia",
+    "windChartCard": "💨 Viento real y racha · 6 h",
     "air": "Aire",
     "water": "Agua",
     "swell": "Swell: {{value}}",

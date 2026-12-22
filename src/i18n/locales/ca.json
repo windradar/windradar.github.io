@@ -596,6 +596,13 @@
   "index": {
     "bigDay": "Big Day",
     "bigDayAt": "Big Day a {{name}}",
+    "windLabel": "Vent",
+    "directionLabel": "Direcció",
+    "seaSkyCard": "🌊 Mar i cel",
+    "waveShort": "Onada",
+    "skyShort": "Cel",
+    "rainShort": "Pluja",
+    "windChartCard": "💨 Vent real i ratxa · 6 h",
     "air": "Aire",
     "water": "Aigua",
     "swell": "Mar de fons: {{value}}",
