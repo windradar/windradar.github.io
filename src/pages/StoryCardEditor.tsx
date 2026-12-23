@@ -4,6 +4,7 @@ import { ArrowLeft, Check, ImagePlus, RotateCcw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { withSignedPhotos } from '@/lib/material-photos';
 import { useAuth } from '@/hooks/useAuth';
 import type { Session } from '@/lib/session-stats';
 import {
@@ -45,10 +46,10 @@ export default function StoryCardEditor() {
         if (s) { setSession(s); setIsSample(false); }
       });
     supabase.from('material_items').select('name, photo_url').not('photo_url', 'is', null)
-      .then(({ data }) => {
+      .then(async ({ data }) => {
         if (!data?.length) return;
         const map: Record<string, string> = {};
-        for (const it of data) { if (it.photo_url) map[it.name] = it.photo_url; }
+        for (const it of await withSignedPhotos(data)) { if (it.photo_url) map[it.name] = it.photo_url; }
         setMatPhotos(map);
       });
   }, [user]);

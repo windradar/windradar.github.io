@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useMemo, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
+import { photoPath, withSignedPhotos } from '@/lib/material-photos';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { Plus, Trash2, Pencil, Check, X, Wrench } from 'lucide-react';
@@ -94,11 +95,8 @@ function ItemUsage({ item, total, since, onServiced }: {
 
 async function removeItemPhoto(it: MaterialItem) {
   if (!it.photo_url) return;
-  const marker = '/material-photos/';
-  const idx = it.photo_url.indexOf(marker);
-  if (idx !== -1) {
-    await supabase.storage.from('material-photos').remove([it.photo_url.slice(idx + marker.length)]);
-  }
+  const path = photoPath(it.photo_url);
+  if (path) await supabase.storage.from('material-photos').remove([path]);
 }
 
 export default function MaterialsManager() {
@@ -128,10 +126,11 @@ export default function MaterialsManager() {
       supabase.from('sports').select('*').order('sort_order').order('name'),
       supabase.from('training_sessions').select('id, session_date, start_time, end_time, materials'),
     ]);
+    const signedItems = await withSignedPhotos((i.data as MaterialItem[]) || []);
     setLoading(false);
     if (c.error || i.error || s.error) { toast.error((c.error || i.error || s.error)!.message); return; }
     setCats((c.data as MaterialCategory[]) || []);
-    setItems((i.data as MaterialItem[]) || []);
+    setItems(signedItems);
     setSports((s.data as Sport[]) || []);
     // Usage is extra information: the manager still works if sessions fail to load
     if (!ss.error) setSessions((ss.data as unknown as UsageSession[]) || []);

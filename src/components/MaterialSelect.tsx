@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
+import { withSignedPhotos } from '@/lib/material-photos';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { Plus } from 'lucide-react';
@@ -31,10 +32,11 @@ export default function MaterialSelect({ sportId, values, onChange }: Props) {
       supabase.from('material_categories').select('*').order('slot'),
       supabase.from('material_items').select('*').order('name'),
     ]);
+    const signedItems = await withSignedPhotos((i.data as MaterialItem[]) || []);
     setLoading(false);
     if (c.error || i.error) { toast.error((c.error || i.error)!.message); return; }
     setCats((c.data as MaterialCategory[]) || []);
-    setItems((i.data as MaterialItem[]) || []);
+    setItems(signedItems);
   }, [user]);
 
   useEffect(() => { load(); }, [load]);

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
+import { photoPath, withSignedPhotos } from '@/lib/material-photos';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { ImagePlus, X, Loader2 } from 'lucide-react';
@@ -65,7 +66,7 @@ export default function MaterialPhoto({ itemId, itemName, photoUrl, onUpdated, s
       const newUrl = pub.publicUrl;
 
       if (photoUrl) {
-        const oldPath = extractPath(photoUrl);
+        const oldPath = photoPath(photoUrl);
         if (oldPath) await supabase.storage.from('material-photos').remove([oldPath]);
       }
 
@@ -73,7 +74,8 @@ export default function MaterialPhoto({ itemId, itemName, photoUrl, onUpdated, s
         .update({ photo_url: newUrl }).eq('id', itemId);
       if (dbErr) throw dbErr;
 
-      onUpdated(newUrl);
+      const [signed] = await withSignedPhotos([{ photo_url: newUrl }]);
+      onUpdated(signed.photo_url);
       toast.success(t('materialPhoto.uploaded'));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t('materialPhoto.uploadError'));
@@ -85,7 +87,7 @@ export default function MaterialPhoto({ itemId, itemName, photoUrl, onUpdated, s
   const removePhoto = async () => {
     if (!photoUrl || !user) return;
     if (!confirm(t('materialPhoto.confirmDelete'))) return;
-    const path = extractPath(photoUrl);
+    const path = photoPath(photoUrl);
     if (path) await supabase.storage.from('material-photos').remove([path]);
     const { error } = await supabase.from('material_items').update({ photo_url: null }).eq('id', itemId);
     if (error) { toast.error(error.message); return; }
@@ -159,11 +161,4 @@ export default function MaterialPhoto({ itemId, itemName, photoUrl, onUpdated, s
       )}
     </>
   );
-}
-
-function extractPath(publicUrl: string): string | null {
-  const marker = '/material-photos/';
-  const idx = publicUrl.indexOf(marker);
-  if (idx === -1) return null;
-  return publicUrl.slice(idx + marker.length);
 }

@@ -2,7 +2,7 @@ import LegalLayout from './LegalLayout';
 
 export default function Privacy() {
   return (
-    <LegalLayout title="Política de privacidad" lastUpdated="2026-04-23">
+    <LegalLayout title="Política de privacidad" lastUpdated="2026-12-23">
       <p>Esta política explica cómo <strong>WindFlowRadar</strong> trata tus datos personales conforme al <strong>Reglamento (UE) 2016/679 (RGPD)</strong>, la <strong>LOPDGDD 3/2018</strong>, el <strong>UK GDPR / Data Protection Act 2018</strong> y, cuando proceda, la <strong>California Consumer Privacy Act (CCPA/CPRA)</strong>.</p>
 
       <h2>1. Responsable del tratamiento</h2>
@@ -17,6 +17,9 @@ export default function Privacy() {
         <li><strong>Cuenta:</strong> email y contraseña cifrada (hash). Opcionalmente, alias.</li>
         <li><strong>Sesiones de entrenamiento:</strong> fecha, horas, ubicación, snapshot meteo, material, URL de tracking, notas — siempre introducidos por ti.</li>
         <li><strong>Materiales</strong> (sección <code>/materials</code>): nombres de tablas, velas y accesorios y, opcionalmente, fotos que subas. Las imágenes se almacenan en <strong>Supabase Storage</strong> y son de acceso privado; solo tú puedes verlas y eliminarlas.</li>
+        <li><strong>Perfil y preferencias:</strong> unidades, formato de fecha, spots favoritos y, opcionalmente, tu peso (para recomendar material).</li>
+        <li><strong>Alertas de viento</strong> (solo si las activas): spot, horarios y direcciones elegidas; número de WhatsApp y clave de CallMeBot; o los identificadores de tu navegador para las notificaciones push.</li>
+        <li><strong>Ubicación:</strong> solo cuando pulsas el botón de localizarte.</li>
         <li><strong>Datos técnicos:</strong> dirección IP, tipo de navegador, idioma, zona horaria — necesarios por seguridad y diagnóstico.</li>
         <li><strong>Cookies y similares:</strong> ver <a href="/legal/cookies">Política de cookies</a>.</li>
       </ul>
@@ -35,7 +38,13 @@ export default function Privacy() {
       <h2>5. Destinatarios y encargados</h2>
       <ul>
         <li><strong>Supabase (Lovable Cloud):</strong> hosting de base de datos y autenticación. Servidores en UE.</li>
-        <li><strong>Open-Meteo:</strong> consultas anónimas para obtener datos meteorológicos.</li>
+        <li><strong>Open-Meteo:</strong> recibe las coordenadas del spot y los nombres que buscas para devolver los datos meteorológicos, sin identificar tu cuenta.</li>
+        <li><strong>BigDataCloud:</strong> si usas tu ubicación, recibe las coordenadas para obtener el nombre del lugar.</li>
+        <li><strong>OpenStreetMap:</strong> sirve las imágenes del mapa; recibe tu dirección IP y la zona que consultas.</li>
+        <li><strong>GitHub Pages</strong> (alojamiento de la web) y <strong>Google Fonts</strong> (tipografías): reciben tu dirección IP al cargar la página.</li>
+        <li><strong>Brevo:</strong> envía los correos de previsión a la dirección de tu cuenta.</li>
+        <li><strong>CallMeBot</strong> (solo si activas las alertas por WhatsApp): recibe tu número, tu clave y el mensaje.</li>
+        <li><strong>Servicios de notificaciones de Google, Apple, Mozilla o Microsoft</strong> (según tu navegador, solo si activas las push): entregan los avisos.</li>
         <li><strong>Google AdSense</strong> (solo si aceptas cookies de publicidad): puede transferir datos a EE. UU. bajo el <em>EU-US Data Privacy Framework</em>.</li>
       </ul>
       <p>No vendemos tus datos personales a terceros.</p>

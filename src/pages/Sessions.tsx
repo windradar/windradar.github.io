@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Plus, Trash2, ExternalLink, Pencil, X, Share2, LayoutTemplate } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { withSignedPhotos } from '@/lib/material-photos';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -82,10 +83,10 @@ export default function Sessions() {
   useEffect(() => {
     if (!user) return;
     supabase.from('material_items').select('name, photo_url').not('photo_url', 'is', null)
-      .then(({ data }) => {
+      .then(async ({ data }) => {
         if (!data) return;
         const map: Record<string, string> = {};
-        for (const it of data) { if (it.photo_url) map[it.name] = it.photo_url; }
+        for (const it of await withSignedPhotos(data)) { if (it.photo_url) map[it.name] = it.photo_url; }
         setMaterialPhotos(map);
       });
   }, [user]);

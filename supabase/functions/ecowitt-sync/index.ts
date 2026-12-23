@@ -215,7 +215,7 @@ Deno.serve(async (req) => {
       const { data: inserted, error: insErr } = await supabase
         .from('station_readings')
         .upsert(
-          { station_id: st.id, ...reading, raw: body },
+          { station_id: st.id, ...reading },
           { onConflict: 'station_id,recorded_at', ignoreDuplicates: true },
         )
         .select('id')
