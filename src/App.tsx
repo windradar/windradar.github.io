@@ -2,10 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
-import { ConsentProvider } from "@/hooks/useConsent";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { PageTour } from "@/components/PageTour";
-import { CookieBanner } from "@/components/CookieBanner";
 import { PwaUpdatePrompt } from "@/components/PwaUpdatePrompt";
 import { WindUnitSync } from "@/components/WindUnitSync";
 import { FavoritesSync } from "@/components/FavoritesSync";
@@ -44,33 +42,30 @@ const App = () => (
       <PwaUpdatePrompt />
       <OfflineIndicator />
       <BrowserRouter>
-        <ConsentProvider>
-          <AuthProvider>
-            <WindUnitSync />
-            <FavoritesSync />
-            <Suspense fallback={<PageFallback />}>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-                <Route path="/sessions" element={<ProtectedRoute><Sessions /></ProtectedRoute>} />
-                <Route path="/sessions/card" element={<ProtectedRoute><StoryCardEditor /></ProtectedRoute>} />
-                <Route path="/materials" element={<ProtectedRoute><Materials /></ProtectedRoute>} />
-                <Route path="/help" element={<Help />} />
-                <Route path="/map" element={<WindMap />} />
-                <Route path="/live" element={<Live />} />
-                <Route path="/legal/notice" element={<Notice />} />
-                <Route path="/legal/privacy" element={<Privacy />} />
-                <Route path="/legal/cookies" element={<Cookies />} />
-                <Route path="/legal/terms" element={<Terms />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-            <PageTour />
-            <CookieBanner />
-          </AuthProvider>
-        </ConsentProvider>
+        <AuthProvider>
+          <WindUnitSync />
+          <FavoritesSync />
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="/sessions" element={<ProtectedRoute><Sessions /></ProtectedRoute>} />
+              <Route path="/sessions/card" element={<ProtectedRoute><StoryCardEditor /></ProtectedRoute>} />
+              <Route path="/materials" element={<ProtectedRoute><Materials /></ProtectedRoute>} />
+              <Route path="/help" element={<Help />} />
+              <Route path="/map" element={<WindMap />} />
+              <Route path="/live" element={<Live />} />
+              <Route path="/legal/notice" element={<Notice />} />
+              <Route path="/legal/privacy" element={<Privacy />} />
+              <Route path="/legal/cookies" element={<Cookies />} />
+              <Route path="/legal/terms" element={<Terms />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+          <PageTour />
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </LazyMotion>

@@ -327,30 +327,11 @@
     "gust": "Rafale",
     "direction": "🧭 Direction"
   },
-  "cookies": {
-    "title": "Confidentialité et cookies",
-    "necessary": "Nécessaires",
-    "necessaryDesc": "toujours actifs (authentification, préférences).",
-    "analytics": "Analytique",
-    "analyticsDesc": "métriques d'utilisation anonymes.",
-    "marketing": "Publicité",
-    "marketingDesc": "Google AdSense personnalisé.",
-    "desc": "Nous utilisons des cookies techniques essentiels au fonctionnement de l'app (session, préférences). Avec votre permission, nous les utilisons aussi pour l'analytique (amélioration du service) et la publicité (Google AdSense).",
-    "moreInfo": "Plus d'infos sur",
-    "cookiePolicy": "Politique de cookies",
-    "privacy": "Confidentialité",
-    "legalNotice": "Mentions légales",
-    "configure": "Configurer",
-    "saveSelection": "Enregistrer la sélection",
-    "reject": "Refuser",
-    "acceptAll": "Tout accepter"
-  },
   "legal": {
     "legalNotice": "Mentions légales",
     "privacy": "Confidentialité",
     "cookies": "Cookies",
-    "terms": "Conditions",
-    "configureCookies": "Paramètres des cookies"
+    "terms": "Conditions"
   },
   "index": {
     "gear": {

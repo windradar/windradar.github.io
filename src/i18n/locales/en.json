@@ -327,30 +327,11 @@
     "gust": "Gust",
     "direction": "🧭 Direction"
   },
-  "cookies": {
-    "title": "Privacy & cookies",
-    "necessary": "Necessary",
-    "necessaryDesc": "always active (authentication, preferences).",
-    "analytics": "Analytics",
-    "analyticsDesc": "anonymous usage metrics.",
-    "marketing": "Advertising",
-    "marketingDesc": "Personalised Google AdSense.",
-    "desc": "We use essential technical cookies for the app to work (session, preferences). With your permission, we also use them for analytics (service improvement) and advertising (Google AdSense).",
-    "moreInfo": "More info at",
-    "cookiePolicy": "Cookie policy",
-    "privacy": "Privacy",
-    "legalNotice": "Legal notice",
-    "configure": "Configure",
-    "saveSelection": "Save selection",
-    "reject": "Reject",
-    "acceptAll": "Accept all"
-  },
   "legal": {
     "legalNotice": "Legal notice",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "terms": "Terms",
-    "configureCookies": "Cookie settings"
+    "terms": "Terms"
   },
   "index": {
     "gear": {

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
-import { useConsent } from '@/hooks/useConsent';
 import { TOURS, TOUR_REPLAY_EVENT, hiddenTours, hideTour, type PageTourDef, type TourStep } from '@/lib/tour';
 
 const GAP = 12;
@@ -25,7 +24,6 @@ interface Active {
 export function PageTour() {
   const { pathname } = useLocation();
   const { t } = useTranslation();
-  const { needsBanner } = useConsent();
   const [active, setActive] = useState<Active | null>(null);
   const [index, setIndex] = useState(0);
   const [never, setNever] = useState(false);
@@ -48,7 +46,7 @@ export function PageTour() {
   useEffect(() => {
     setActive(null);
     const def = TOURS[pathname];
-    if (!def || needsBanner || seen.current.has(def.id) || hiddenTours().includes(def.id)) return;
+    if (!def || seen.current.has(def.id) || hiddenTours().includes(def.id)) return;
     let settle: number | undefined;
     const poll = window.setInterval(() => {
       if (!visible(def.ready)) return;
@@ -60,7 +58,7 @@ export function PageTour() {
       window.clearInterval(poll);
       window.clearTimeout(settle);
     };
-  }, [pathname, needsBanner, start]);
+  }, [pathname, start]);
 
   useEffect(() => {
     const onReplay = () => {

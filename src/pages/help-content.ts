@@ -486,7 +486,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "¿Qué datos guardáis?",
-            "body": "Tu email, tu configuración, tus favoritos y lo que registras (sesiones, material y fotos). Las búsquedas recientes y el tema se quedan en tu navegador. Tienes el detalle en Privacidad y puedes cambiar las cookies en «Configurar cookies», al pie de la página."
+            "body": "Tu email, tu configuración, tus favoritos y lo que registras (sesiones, material y fotos). Las búsquedas recientes y el tema se quedan en tu navegador. La web no usa cookies de publicidad ni de analítica. Tienes el detalle en Privacidad, al pie de la página."
           }
         ]
       },
@@ -1020,7 +1020,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Quines dades deseu?",
-            "body": "El teu correu, la teva configuració, els teus favorits i el que registres (sessions, material i fotos). Les cerques recents i el tema es queden al teu navegador. Tens el detall a Privacitat i pots canviar les galetes a «Configurar galetes», al peu de la pàgina."
+            "body": "El teu correu, la teva configuració, els teus favorits i el que registres (sessions, material i fotos). Les cerques recents i el tema es queden al teu navegador. El web no fa servir galetes de publicitat ni d'analítica. Tens el detall a Privacitat, al peu de la pàgina."
           }
         ]
       },

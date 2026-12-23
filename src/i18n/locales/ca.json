@@ -562,38 +562,11 @@
     "gust": "Ratxa",
     "direction": "🧭 Direcció"
   },
-  "cookies": {
-    "bannerLabel": "Avís de cookies",
-    "and": "i",
-    "region": {
-      "eu": "UE / RGPD",
-      "uk": "Regne Unit / UK GDPR",
-      "california": "Califòrnia / CCPA",
-      "intl": "Internacional"
-    },
-    "title": "Privacitat i cookies",
-    "necessary": "Necessàries",
-    "necessaryDesc": "sempre actives (autenticació, preferències).",
-    "analytics": "Analítica",
-    "analyticsDesc": "mètriques anònimes d'ús.",
-    "marketing": "Publicitat",
-    "marketingDesc": "Google AdSense personalitzat.",
-    "desc": "Usem cookies tècniques imprescindibles perquè funcioni l'app (sessió, preferències). Amb el teu permís, també les usem per a analítica (millorar el servei) i publicitat (Google AdSense).",
-    "moreInfo": "Més info a",
-    "cookiePolicy": "Política de cookies",
-    "privacy": "Privacitat",
-    "legalNotice": "Avís legal",
-    "configure": "Configurar",
-    "saveSelection": "Desar selecció",
-    "reject": "Rebutjar",
-    "acceptAll": "Acceptar tot"
-  },
   "legal": {
     "legalNotice": "Avís legal",
     "privacy": "Privacitat",
     "cookies": "Cookies",
-    "terms": "Termes",
-    "configureCookies": "Configurar cookies"
+    "terms": "Termes"
   },
   "index": {
     "bigDay": "Big Day",

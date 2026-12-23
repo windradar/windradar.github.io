@@ -60,11 +60,10 @@ src/
     SessionStoryShare.tsx  # Compartir sesión como historia
     ThemeSelector.tsx   # Toggle oscuro/claro
     SearchHistory.tsx / SearchSuggestions.tsx / FavoritesButton.tsx
-    CookieBanner.tsx / LegalFooter.tsx
+    LegalFooter.tsx
     ProtectedRoute.tsx / UserMenu.tsx
   hooks/
     useAuth.tsx       # Contexto de autenticación
-    useConsent.tsx    # Consentimiento cookies
   lib/
     weather-helpers.ts  # Conversiones, colores Beaufort, helpers meteorológicos
   integrations/supabase/

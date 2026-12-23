@@ -562,38 +562,11 @@
     "gust": "Ráfaga",
     "direction": "🧭 Dirección"
   },
-  "cookies": {
-    "bannerLabel": "Aviso de cookies",
-    "and": "y",
-    "region": {
-      "eu": "UE / RGPD",
-      "uk": "Reino Unido / UK GDPR",
-      "california": "California / CCPA",
-      "intl": "Internacional"
-    },
-    "title": "Privacidad y cookies",
-    "necessary": "Necesarias",
-    "necessaryDesc": "siempre activas (autenticación, preferencias).",
-    "analytics": "Analítica",
-    "analyticsDesc": "métricas anónimas de uso.",
-    "marketing": "Publicidad",
-    "marketingDesc": "Google AdSense personalizado.",
-    "desc": "Usamos cookies técnicas imprescindibles para que funcione la app (sesión, preferencias). Con tu permiso, también las usamos para analítica (mejorar el servicio) y publicidad (Google AdSense).",
-    "moreInfo": "Más info en",
-    "cookiePolicy": "Política de cookies",
-    "privacy": "Privacidad",
-    "legalNotice": "Aviso legal",
-    "configure": "Configurar",
-    "saveSelection": "Guardar selección",
-    "reject": "Rechazar",
-    "acceptAll": "Aceptar todo"
-  },
   "legal": {
     "legalNotice": "Aviso legal",
     "privacy": "Privacidad",
     "cookies": "Cookies",
-    "terms": "Términos",
-    "configureCookies": "Configurar cookies"
+    "terms": "Términos"
   },
   "index": {
     "bigDay": "Big Day",

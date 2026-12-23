@@ -21,7 +21,7 @@ export default function Privacy() {
         <li><strong>Alertas de viento</strong> (solo si las activas): spot, horarios y direcciones elegidas; número de WhatsApp y clave de CallMeBot; o los identificadores de tu navegador para las notificaciones push.</li>
         <li><strong>Ubicación:</strong> solo cuando pulsas el botón de localizarte.</li>
         <li><strong>Datos técnicos:</strong> dirección IP, tipo de navegador, idioma, zona horaria — necesarios por seguridad y diagnóstico.</li>
-        <li><strong>Cookies y similares:</strong> ver <a href="/legal/cookies">Política de cookies</a>.</li>
+        <li><strong>Almacenamiento en tu navegador:</strong> solo el necesario, sin publicidad ni analítica; ver <a href="/legal/cookies">Política de cookies</a>.</li>
       </ul>
 
       <h2>3. Finalidades y bases jurídicas</h2>
@@ -29,7 +29,6 @@ export default function Privacy() {
         <li><strong>Prestar el servicio</strong> (área personal, sesiones, materiales) — base: <em>ejecución de contrato</em>.</li>
         <li><strong>Seguridad y prevención de fraude</strong> — base: <em>interés legítimo</em>.</li>
         <li><strong>Cumplir obligaciones legales</strong> — base: <em>obligación legal</em>.</li>
-        <li><strong>Analítica y publicidad personalizada</strong> — base: <em>consentimiento</em> (revocable en cualquier momento).</li>
       </ul>
 
       <h2>4. Conservación</h2>
@@ -45,7 +44,6 @@ export default function Privacy() {
         <li><strong>Brevo:</strong> envía los correos de previsión a la dirección de tu cuenta.</li>
         <li><strong>CallMeBot</strong> (solo si activas las alertas por WhatsApp): recibe tu número, tu clave y el mensaje.</li>
         <li><strong>Servicios de notificaciones de Google, Apple, Mozilla o Microsoft</strong> (según tu navegador, solo si activas las push): entregan los avisos.</li>
-        <li><strong>Google AdSense</strong> (solo si aceptas cookies de publicidad): puede transferir datos a EE. UU. bajo el <em>EU-US Data Privacy Framework</em>.</li>
       </ul>
       <p>No vendemos tus datos personales a terceros.</p>
 
