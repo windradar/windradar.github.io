@@ -873,7 +873,7 @@
       },
       "spots": {
         "title": "Tus spots",
-        "body": "Cada favorito con el viento de hoy y mañana. Los que tienen estación muestran el viento real."
+        "body": "Cada favorito con el viento de hoy. Los que tienen estación muestran el viento real."
       },
       "vane": {
         "title": "Veleta",

@@ -1,7 +1,7 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Star } from 'lucide-react';
-import { type FavoriteSpot, localDateStr, windColor, dirArrow, kmhToKnots, preferWind100 } from '@/lib/weather-helpers';
+import { type FavoriteSpot, windColor, dirArrow, kmhToKnots, preferWind100 } from '@/lib/weather-helpers';
 import { useWindUnit, windFromKmh, windFromKnots, formatWind, WIND_UNIT_LABEL } from '@/lib/wind-units';
 import { nearestStation, isFresh } from '@/lib/stations';
 import { useNow, type LiveStations } from '@/hooks/useStations';
@@ -26,33 +26,6 @@ interface SpotHourly {
   wind_direction_100m?: (number | null)[];
 }
 
-// Wind of one day from the hourly series, km/h
-function daySeries(h: SpotHourly, day: string): number[] {
-  const out: number[] = [];
-  for (let i = 0; i < h.time.length; i++) {
-    if (h.time[i].slice(0, 10) === day) out.push(h.wind_speed_10m[i] ?? 0);
-  }
-  return out;
-}
-
-// Today's wind curve in miniature, with a dot at the current hour
-function Sparkline({ values, nowHour }: { values: number[]; nowHour: number | null }) {
-  const peak = Math.max(...values);
-  const scale = Math.max(peak, 20);
-  const x = (i: number) => (values.length < 2 ? 0 : (i / (values.length - 1)) * 100);
-  const y = (v: number) => 22 - (v / scale) * 20;
-  const points = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const color = windColor(peak);
-  return (
-    <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mt-2 h-6 w-full" aria-hidden>
-      <polyline points={points} fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      {nowHour !== null && nowHour < values.length && (
-        <circle cx={x(nowHour)} cy={y(values[nowHour])} r="2.2" fill={color} vectorEffect="non-scaling-stroke" />
-      )}
-    </svg>
-  );
-}
-
 interface DaySummary {
   maxKmh: number;
   gustKmh: number;
@@ -70,7 +43,7 @@ async function fetchAll(favs: FavoriteSpot[], signal: AbortSignal): Promise<Spot
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_TTL) return hit.data;
   // One request for every favourite: Open-Meteo accepts comma-separated coordinates
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${favs.map(f => f.lat).join(',')}&longitude=${favs.map(f => f.lon).join(',')}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_100m,wind_direction_100m&wind_speed_unit=kmh&timezone=auto&forecast_days=2`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${favs.map(f => f.lat).join(',')}&longitude=${favs.map(f => f.lon).join(',')}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_100m,wind_direction_100m&wind_speed_unit=kmh&timezone=auto&forecast_days=1`;
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const json = await res.json();
@@ -144,17 +117,9 @@ export const FavoritesPanel = memo(function FavoritesPanel({
 
   const rows = useMemo(() => {
     if (!data || data.length !== favorites.length) return null;
-    return favorites.map((f, i) => {
-      const h = data[i];
-      const days = [...new Set(h.time.map(x => x.slice(0, 10)))];
-      return {
-        fav: f,
-        today: days[0] ? summarize(h, days[0], thresholdKn, fromHour, toHour) : null,
-        tomorrow: days[1] ? summarize(h, days[1], thresholdKn, fromHour, toHour) : null,
-        spark: days[0] ? daySeries(h, days[0]) : [],
-        sparkIsToday: days[0] === localDateStr(new Date()),
-      };
-    });
+    return data.map(h => ({
+      today: h.time[0] ? summarize(h, h.time[0].slice(0, 10), thresholdKn, fromHour, toHour) : null,
+    }));
   }, [data, favorites, thresholdKn, fromHour, toHour]);
 
   if (!favorites.length || failed) return null;
@@ -205,9 +170,9 @@ export const FavoritesPanel = memo(function FavoritesPanel({
               key={`${f.lat},${f.lon}`}
               onClick={() => onSelect(f.name, f.lat, f.lon)}
               aria-current={isCurrent ? 'true' : undefined}
-              className={`w-[210px] shrink-0 snap-start rounded-lg border bg-card p-3 text-left transition-colors hover:border-primary/60 ${isCurrent ? 'border-primary' : windyToday ? 'border-[#44cc88]/50' : 'border-border'}`}
+              className={`w-[190px] shrink-0 snap-start rounded-lg border bg-card px-3 py-2 text-left transition-colors hover:border-primary/60 ${isCurrent ? 'border-primary' : windyToday ? 'border-[#44cc88]/50' : 'border-border'}`}
             >
-              <div className="mb-2 flex items-center gap-1.5">
+              <div className="mb-1 flex items-center gap-1.5">
                 <span className="truncate text-sm font-bold text-foreground">{f.name.split(',')[0]}</span>
                 {isHome && (
                   <span className="shrink-0 rounded border border-primary/50 px-1 text-[0.55rem] font-bold uppercase tracking-wider text-primary">
@@ -216,7 +181,7 @@ export const FavoritesPanel = memo(function FavoritesPanel({
                 )}
               </div>
               {liveNow && (
-                <div className="mb-1.5 flex items-center gap-1.5 text-[0.65rem]">
+                <div className="mb-0.5 flex items-center gap-1.5 text-[0.65rem]">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#44cc88]" aria-hidden />
                   <span className="font-bold uppercase tracking-wider text-[#44cc88]">{t('station.live')}</span>
                   <span className="font-mono text-sm font-bold" style={{ color: windColor(liveNow.wind_speed_kn! * 1.852) }}>
@@ -226,18 +191,9 @@ export const FavoritesPanel = memo(function FavoritesPanel({
                 </div>
               )}
               {row ? (
-                <div className="space-y-1">
-                  {dayLine(t('favPanel.today'), row.today)}
-                  {dayLine(t('favPanel.tomorrow'), row.tomorrow)}
-                  {row.spark.length > 1 && (
-                    <Sparkline values={row.spark} nowHour={row.sparkIsToday ? new Date(now).getHours() : null} />
-                  )}
-                </div>
+                dayLine(t('favPanel.today'), row.today)
               ) : (
-                <div className="space-y-1.5" aria-hidden>
-                  <div className="h-3.5 w-full animate-pulse rounded bg-secondary" />
-                  <div className="h-3.5 w-4/5 animate-pulse rounded bg-secondary" />
-                </div>
+                <div className="h-3.5 w-full animate-pulse rounded bg-secondary" aria-hidden />
               )}
             </button>
           );

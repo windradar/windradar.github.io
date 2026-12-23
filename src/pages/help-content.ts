@@ -99,7 +99,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Tus spots de un vistazo",
-            "body": "«Tus spots» muestra una tarjeta por favorito con el viento máximo de hoy y mañana, su dirección, las horas en que se alcanza tu umbral y una mini gráfica del día. El spot destacado sale siempre el primero. Los spots con estación muestran además el viento real «EN DIRECTO». Toca una tarjeta para abrir el spot."
+            "body": "«Tus spots» muestra una tarjeta por favorito con el viento máximo de hoy, su dirección y las horas en que se alcanza tu umbral. El spot destacado sale siempre el primero. Los spots con estación muestran además el viento real «EN DIRECTO». Toca una tarjeta para abrir el spot."
           },
           {
             "heading": "Abrir o borrar un favorito",
@@ -634,7 +634,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Els teus spots d'un cop d'ull",
-            "body": "«Els teus spots» mostra una targeta per favorit amb el vent màxim d'avui i demà, la direcció, les hores en què s'arriba al teu llindar i una minigràfica del dia. L'spot destacat surt sempre el primer. Els spots amb estació mostren també el vent real «EN DIRECTE». Toca una targeta per obrir l'spot."
+            "body": "«Els teus spots» mostra una targeta per favorit amb el vent màxim d'avui, la direcció i les hores en què s'arriba al teu llindar. L'spot destacat surt sempre el primer. Els spots amb estació mostren també el vent real «EN DIRECTE». Toca una targeta per obrir l'spot."
           },
           {
             "heading": "Obrir o esborrar un favorit",
