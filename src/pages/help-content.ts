@@ -29,7 +29,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
       "title": "Guía de uso",
       "subtitle": "Todo lo que necesitas saber para sacar el máximo partido a WindFlowRadar.",
       "contents": "Contenido",
-      "searchPlaceholder": "Buscar en la ayuda: alertas, AROME, fotos…",
+      "searchPlaceholder": "Buscar en la ayuda: estación, alertas, AROME…",
       "searchLabel": "Buscar en la ayuda",
       "clearSearch": "Borrar búsqueda",
       "noResults": "Sin resultados para «{q}»",
@@ -48,11 +48,11 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "1. Busca tu spot",
-            "body": "Escribe el nombre de una playa, pueblo o ciudad en «Buscar lugar...» y elige una de las sugerencias. La previsión se carga al momento y la próxima vez que abras la app se cargará sola la última búsqueda."
+            "body": "Al abrir la app se carga el spot destacado, el que tiene estación meteorológica propia, con datos en directo; si no hubiera, se carga tu última búsqueda. Para ver otro sitio, escribe una playa, pueblo o ciudad en «Buscar lugar...» y elige una sugerencia."
           },
           {
             "heading": "2. Mira las condiciones",
-            "body": "Arriba tienes las condiciones actuales (viento, dirección, ola, temperatura). Debajo, el gráfico de 7 días y la tabla hora a hora del día elegido."
+            "body": "En «Condiciones actuales» tienes la veleta y las tarjetas de viento, material recomendado, mar y cielo, temperatura y, en spots con estación, el gráfico de viento real. Debajo, la previsión de 7 días y la tabla hora a hora del día elegido."
           },
           {
             "heading": "3. Guárdalo en favoritos",
@@ -99,7 +99,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Tus spots de un vistazo",
-            "body": "Si tienes favoritos, en la pantalla principal aparece «Tus spots»: una tarjeta por spot con el viento máximo de hoy y mañana, su dirección y las horas en que se alcanza tu umbral. Las tarjetas con viento suficiente hoy se marcan en verde. Toca una para abrir ese spot."
+            "body": "«Tus spots» muestra una tarjeta por favorito con el viento máximo de hoy y mañana, su dirección, las horas en que se alcanza tu umbral y una mini gráfica del día. El spot destacado sale siempre el primero. Los spots con estación muestran además el viento real «EN DIRECTO». Toca una tarjeta para abrir el spot."
           },
           {
             "heading": "Abrir o borrar un favorito",
@@ -118,7 +118,36 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Condiciones actuales",
-            "body": "Muestran la hora más cercana a ahora (o la primera hora visible si miras otro día): dirección con el nombre local del viento (Tramontana, Garbí, Levante…) y su fuerza Beaufort, viento medio con racha y mínimo del día, precipitación, temperatura del aire y del agua, altura de ola y swell, y el estado del cielo."
+            "body": "Muestran la hora actual o, si eliges otro día, la primera hora visible. En los spots con estación, y mientras estés en hoy sin elegir hora, el viento, la dirección, la temperatura, la lluvia, la humedad y el UV son datos reales; la ola, el agua y el cielo son previsión. Encima verás el aviso «EN DIRECTO»."
+          },
+          {
+            "heading": "Veleta",
+            "body": "La flecha indica hacia dónde sopla el viento respecto al mar, que queda arriba, con el nombre local y los grados. En spots con estación la flecha oscila cuando la dirección es inestable.",
+            "tip": "La veleta usa los puntos cardinales en notación inglesa: W es oeste."
+          },
+          {
+            "heading": "Tarjeta Viento",
+            "body": "Viento y racha, y debajo la dirección con su nombre local (NO · Mestral). Con estación añade el máximo de hoy; con previsión, el viento mínimo del día."
+          },
+          {
+            "heading": "Material recomendado",
+            "body": "La vela y la tabla de tu material que mejor encajan con el viento y tu peso. Avisa si el viento es flojo para planear, si es demasiado para tu material o si viene racheado, y propone una vela alternativa.",
+            "tip": "Es orientativo. Necesita que tus velas y tablas tengan tipo y tamaño, y afina más si indicas tu peso en el Perfil.",
+            "tags": [
+              "cuenta"
+            ]
+          },
+          {
+            "heading": "Mar y cielo y Temperatura",
+            "body": "«Mar y cielo» reúne la altura de ola, el estado del cielo, la lluvia, el UV (con estación) y el mar de fondo. «Temperatura» muestra la del aire y la del agua, y la humedad si hay estación."
+          },
+          {
+            "heading": "Gráfico de viento real y racha",
+            "body": "En los spots con estación, el viento medio y las rachas medidos en las últimas 6 horas. Muestra siempre datos reales recientes, aunque arriba elijas otro día."
+          },
+          {
+            "heading": "Elegir una hora",
+            "body": "Toca una hora en la gráfica de 7 días o en la tabla y las tarjetas de arriba pasan a mostrar esa hora. Vuelve a tocarla para volver a «ahora»."
           },
           {
             "heading": "Previsión 7 días",
@@ -126,7 +155,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Tabla hora a hora",
-            "body": "Viento, racha, viento a 100 m, dirección, ola, temperatura, tiempo, lluvia y Beaufort de cada hora. La fila de la hora actual lleva ▶. En el móvil cada hora es una tarjeta. Solo se muestran las horas del rango que elijas en Configuración."
+            "body": "Temperatura del aire y del agua, viento, racha, dirección y nombre del viento, ola y su dirección, tiempo, lluvia y Beaufort de cada hora. La fila de la hora actual lleva ▶. En el móvil cada hora es una tarjeta. Solo se muestran las horas del rango que elijas en Configuración."
           },
           {
             "heading": "Mejor ventana",
@@ -147,6 +176,10 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           {
             "heading": "Mapa de viento",
             "body": "Con el botón del mapa de la cabecera ves el viento de toda la zona con flechas, hora a hora para hoy y mañana. Tienes todos los detalles en la sección «Mapa de viento»."
+          },
+          {
+            "heading": "Qué viento se muestra",
+            "body": "La previsión es el viento a 100 m de altura y, donde no hay dato, el de 10 m. Las rachas son a 10 m. Los datos de estación son los medidos en el spot, por eso pueden diferir de la previsión."
           },
           {
             "heading": "Unidades",
@@ -258,7 +291,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "Registrar una sesión",
-            "body": "Pulsa «Nueva», busca la ubicación y elige fecha, hora de inicio y de fin. Después pulsa «Cargar datos meteo del rango» para guardar el viento, la racha, la dirección, la ola y la temperatura de esas horas. Completa deporte, material, URL de tracking (Strava, etc.) y notas, y pulsa «Guardar sesión».",
+            "body": "Pulsa «Nueva», busca la ubicación y elige fecha, hora de inicio y de fin. Después pulsa «Cargar datos meteo del rango» para guardar el viento, la racha, la dirección, la ola y la temperatura de esas horas. Si el spot tiene estación, el viento, la racha y la dirección son los medidos. Completa deporte, material, URL de tracking (Strava, etc.) y notas, y pulsa «Guardar sesión».",
             "tip": "Si cambias la fecha, las horas o el lugar después de cargar los datos meteo, se descartan y hay que volver a cargarlos.",
             "tags": [
               "cuenta"
@@ -323,7 +356,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Añadir material",
-            "body": "Escribe el nombre en el campo del slot (por ejemplo «Severne Blade 5.3») y pulsa «Añadir» o Enter. Con el lápiz lo editas y con la papelera lo borras.",
+            "body": "En las velas y las tablas indica el tipo y el tamaño (m² de la vela o litros de la tabla): con eso la app te recomienda material según el viento. Escribe el nombre, por ejemplo «Severne Blade 5.3», y pulsa «Añadir» o Enter. Con el lápiz lo editas y con la papelera lo borras.",
             "tags": [
               "cuenta"
             ]
@@ -360,7 +393,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Perfil",
-            "body": "Menú de usuario → «Perfil». Puedes elegir las unidades de viento (nudos, km/h o m/s), poner un alias, tu número de WhatsApp (sin + ni espacios, necesario para las alertas de CallMeBot) y cambiar la contraseña al momento o pedir un email para restablecerla.",
+            "body": "Menú de usuario → «Perfil». Puedes elegir las unidades de viento (nudos, km/h o m/s), poner un alias, tu peso (para el material recomendado), un contacto de WhatsApp predeterminado para compartir la previsión, tu número para las alertas de CallMeBot y cambiar la contraseña.",
             "tags": [
               "cuenta"
             ]
@@ -433,6 +466,14 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
             "body": "AROME solo cubre Francia y los países vecinos (no llega, por ejemplo, a Canarias), y solo hoy y mañana. En otras zonas o fechas la app usa el modelo global."
           },
           {
+            "heading": "No veo datos en directo",
+            "body": "Solo hay datos reales en los spots que tienen estación cerca. Comprueba además que estés en el día de hoy, sin una hora elegida, y que la estación no aparezca «sin conexión»."
+          },
+          {
+            "heading": "El dato real no coincide con la previsión",
+            "body": "Es normal: la previsión es un modelo y la estación mide lo que pasa en el spot. Con «Histórico de días» puedes ver cuánto suele desviarse."
+          },
+          {
             "heading": "Me sale un error al cargar la previsión",
             "body": "Puede ser la conexión o que el servicio meteorológico esté saturado un momento. El aviso te dice cuál es el problema; pulsa «Reintentar» para volver a pedir los datos."
           },
@@ -479,6 +520,41 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
             "body": "El botón de la diana, arriba a la derecha, centra el mapa donde estás. La primera vez el navegador te pedirá permiso."
           }
         ]
+      },
+      "estacion": {
+        "title": "Estación en directo",
+        "intro": "Viento medido en el spot, en tiempo real, donde hay estación meteorológica.",
+        "items": [
+          {
+            "heading": "Tarjeta de la estación",
+            "body": "Debajo de la tabla: viento y racha reales, tendencia (subiendo, bajando o estable), comparación con la previsión, máximo del día, temperatura, humedad, lluvia, UV y presión con su cambio en 3 horas, y la gráfica de 6 horas con la previsión superpuesta."
+          },
+          {
+            "heading": "Estado de la estación",
+            "body": "Arriba de la tarjeta se indica hace cuánto se actualizó. Si la última lectura tiene más de 10 minutos, aparece «Estación sin conexión» y la app usa la previsión en las tarjetas de arriba."
+          },
+          {
+            "heading": "Avisos de viento",
+            "body": "La tarjeta avisa de viento de tierra (riesgo de alejarte de la costa), de rachas fuertes respecto a la media y de cuando entra la térmica desde el mar.",
+            "tip": "Los avisos son una ayuda: comprueba siempre las condiciones en el agua."
+          },
+          {
+            "heading": "Pantalla de club",
+            "body": "El botón «EN VIVO» junto al nombre del lugar, o el de ampliar de la tarjeta, abre el viento en grande para una tele o el móvil. Puedes ponerla a pantalla completa y copiar el enlace para compartirlo."
+          },
+          {
+            "heading": "Compartir el viento ahora",
+            "body": "El icono de compartir de la tarjeta envía el viento, la racha y la dirección del momento. En el ordenador el texto se copia para pegarlo en WhatsApp."
+          },
+          {
+            "heading": "Histórico de días",
+            "body": "Despliega «Histórico de días» y elige una fecha para comparar el viento real con la previsión: máximos y error medio."
+          },
+          {
+            "heading": "Estadísticas del spot",
+            "body": "La rosa de vientos de los últimos 90 días y, por mes, cuántos días ha habido viento suficiente durante más de 2 horas."
+          }
+        ]
       }
     }
   },
@@ -488,7 +564,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
       "title": "Guia d'ús",
       "subtitle": "Tot el que cal saber per treure el màxim profit de WindFlowRadar.",
       "contents": "Contingut",
-      "searchPlaceholder": "Cerca a l'ajuda: alertes, AROME, fotos…",
+      "searchPlaceholder": "Cercar a l'ajuda: estació, alertes, AROME…",
       "searchLabel": "Cerca a l'ajuda",
       "clearSearch": "Esborrar la cerca",
       "noResults": "Cap resultat per a «{q}»",
@@ -507,11 +583,11 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "1. Busca el teu spot",
-            "body": "Escriu el nom d'una platja, poble o ciutat a «Cercar lloc...» i tria un dels suggeriments. La previsió es carrega a l'instant i la propera vegada que obris l'app es carregarà sola l'última cerca."
+            "body": "En obrir l'app es carrega l'spot destacat, el que té estació meteorològica pròpia, amb dades en directe; si no n'hi hagués, es carrega la teva última cerca. Per veure un altre lloc, escriu una platja, poble o ciutat al cercador i tria un suggeriment."
           },
           {
             "heading": "2. Mira les condicions",
-            "body": "A dalt tens les condicions actuals (vent, direcció, onada, temperatura). A sota, el gràfic de 7 dies i la taula hora a hora del dia triat."
+            "body": "A les condicions actuals tens el penell i les targetes de vent, material recomanat, mar i cel, temperatura i, als spots amb estació, el gràfic de vent real. A sota, la previsió de 7 dies i la taula hora a hora del dia triat."
           },
           {
             "heading": "3. Desa'l als favorits",
@@ -558,7 +634,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Els teus spots d'un cop d'ull",
-            "body": "Si tens favorits, a la pantalla principal apareix «Els teus spots»: una targeta per spot amb el vent màxim d'avui i demà, la seva direcció i les hores en què s'arriba al teu llindar. Les targetes amb prou vent avui es marquen en verd. Toca'n una per obrir aquell spot."
+            "body": "«Els teus spots» mostra una targeta per favorit amb el vent màxim d'avui i demà, la direcció, les hores en què s'arriba al teu llindar i una minigràfica del dia. L'spot destacat surt sempre el primer. Els spots amb estació mostren també el vent real «EN DIRECTE». Toca una targeta per obrir l'spot."
           },
           {
             "heading": "Obrir o esborrar un favorit",
@@ -577,7 +653,36 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Condicions actuals",
-            "body": "Mostren l'hora més propera a ara (o la primera hora visible si mires un altre dia): direcció amb el nom local del vent (Tramuntana, Garbí, Llevant…) i la seva força Beaufort, vent mitjà amb ratxa i mínim del dia, precipitació, temperatura de l'aire i de l'aigua, alçada d'onada i swell, i l'estat del cel."
+            "body": "Mostren l'hora actual o, si tries un altre dia, la primera hora visible. Als spots amb estació, i mentre siguis a avui sense triar hora, el vent, la direcció, la temperatura, la pluja, la humitat i l'UV són dades reals; l'onada, l'aigua i el cel són previsió. A sobre veuràs l'avís «EN DIRECTE»."
+          },
+          {
+            "heading": "Penell",
+            "body": "La fletxa indica cap on bufa el vent respecte del mar, que queda a dalt, amb el nom local i els graus. Als spots amb estació la fletxa oscil·la quan la direcció és inestable.",
+            "tip": "El penell fa servir els punts cardinals en notació anglesa: W és oest."
+          },
+          {
+            "heading": "Targeta Vent",
+            "body": "Vent i ratxa, i a sota la direcció amb el nom local (NO · Mestral). Amb estació hi afegeix el màxim d'avui; amb previsió, el vent mínim del dia."
+          },
+          {
+            "heading": "Material recomanat",
+            "body": "La vela i la taula del teu material que millor encaixen amb el vent i el teu pes. Avisa si el vent és fluix per planejar, si és massa per al teu material o si ve a ratxes, i proposa una vela alternativa.",
+            "tip": "És orientatiu. Cal que les veles i taules tinguin tipus i mida, i afina més si indiques el pes al Perfil.",
+            "tags": [
+              "cuenta"
+            ]
+          },
+          {
+            "heading": "Mar i cel i Temperatura",
+            "body": "«Mar i cel» reuneix l'alçada d'onada, l'estat del cel, la pluja, l'UV (amb estació) i el mar de fons. «Temperatura» mostra la de l'aire i la de l'aigua, i la humitat si hi ha estació."
+          },
+          {
+            "heading": "Gràfic de vent real i ratxa",
+            "body": "Als spots amb estació, el vent mitjà i les ratxes mesurats les darreres 6 hores. Mostra sempre dades reals recents, encara que a dalt triïs un altre dia."
+          },
+          {
+            "heading": "Triar una hora",
+            "body": "Toca una hora a la gràfica de 7 dies o a la taula i les targetes de dalt passen a mostrar aquella hora. Torna-la a tocar per tornar a «ara»."
           },
           {
             "heading": "Previsió 7 dies",
@@ -585,7 +690,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Taula hora a hora",
-            "body": "Vent, ratxa, vent a 100 m, direcció, onada, temperatura, temps, pluja i Beaufort de cada hora. La fila de l'hora actual porta ▶. Al mòbil cada hora és una targeta. Només es mostren les hores del rang que triïs a Configuració."
+            "body": "Temperatura de l'aire i de l'aigua, vent, ratxa, direcció i nom del vent, onada i la seva direcció, temps, pluja i Beaufort de cada hora. La fila de l'hora actual porta ▶. Al mòbil cada hora és una targeta. Només es mostren les hores del rang que triïs a Configuració."
           },
           {
             "heading": "Millor finestra",
@@ -606,6 +711,10 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           {
             "heading": "Mapa de vent",
             "body": "Amb el botó del mapa de la capçalera veus el vent de tota la zona amb fletxes, hora a hora per a avui i demà. Tens tots els detalls a la secció «Mapa de vent»."
+          },
+          {
+            "heading": "Quin vent es mostra",
+            "body": "La previsió és el vent a 100 m d'alçada i, on no hi ha dada, el de 10 m. Les ratxes són a 10 m. Les dades d'estació són les mesurades a l'spot, per això poden diferir de la previsió."
           },
           {
             "heading": "Unitats",
@@ -717,7 +826,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "Registrar una sessió",
-            "body": "Prem «Nova», busca la ubicació i tria data, hora d'inici i de final. Després prem «Carregar dades meteo del rang» per desar el vent, la ratxa, la direcció, l'onada i la temperatura d'aquelles hores. Completa esport, material, URL de seguiment (Strava, etc.) i notes, i prem «Desar sessió».",
+            "body": "Prem «Nova», cerca la ubicació i tria data, hora d'inici i de final. Després carrega les dades meteo del rang per desar el vent, la ratxa, la direcció, l'onada i la temperatura d'aquelles hores. Si l'spot té estació, el vent, la ratxa i la direcció són els mesurats. Completa esport, material, URL de tracking (Strava, etc.) i notes, i desa la sessió.",
             "tags": [
               "cuenta"
             ],
@@ -782,7 +891,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Afegir material",
-            "body": "Escriu el nom al camp del slot (per exemple «Severne Blade 5.3») i prem «Afegir» o Enter. Amb el llapis l'edites i amb la paperera l'esborres.",
+            "body": "A les veles i les taules indica el tipus i la mida (m² de la vela o litres de la taula): amb això l'app et recomana material segons el vent. Escriu el nom, per exemple «Severne Blade 5.3», i afegeix-lo. Amb el llapis l'edites i amb la paperera l'esborres.",
             "tags": [
               "cuenta"
             ]
@@ -819,7 +928,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Perfil",
-            "body": "Menú d'usuari → «Perfil». Pots triar les unitats de vent (nusos, km/h o m/s), posar un àlies, el teu número de WhatsApp (sense + ni espais, necessari per a les alertes de CallMeBot) i canviar la contrasenya a l'instant o demanar un correu per restablir-la.",
+            "body": "Menú d'usuari → «Perfil». Pots triar les unitats de vent (nusos, km/h o m/s), posar un àlies, el teu pes (per al material recomanat), un contacte de WhatsApp predeterminat per compartir la previsió, el teu número per a les alertes de CallMeBot i canviar la contrasenya.",
             "tags": [
               "cuenta"
             ]
@@ -892,6 +1001,14 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
             "body": "AROME només cobreix França i els països veïns (no arriba, per exemple, a les Canàries), i només avui i demà. En altres zones o dates l'app fa servir el model global."
           },
           {
+            "heading": "No veig dades en directe",
+            "body": "Només hi ha dades reals als spots que tenen una estació a prop. Comprova també que siguis al dia d'avui, sense cap hora triada, i que l'estació no surti sense connexió."
+          },
+          {
+            "heading": "La dada real no coincideix amb la previsió",
+            "body": "És normal: la previsió és un model i l'estació mesura el que passa a l'spot. Amb l'històric de dies pots veure quant se sol desviar."
+          },
+          {
             "heading": "Em surt un error en carregar la previsió",
             "body": "Pot ser la connexió o que el servei meteorològic estigui saturat un moment. L'avís et diu quin és el problema; prem «Tornar-ho a provar» per tornar a demanar les dades."
           },
@@ -936,6 +1053,41 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           {
             "heading": "La meva ubicació",
             "body": "El botó de la diana, a dalt a la dreta, centra el mapa on ets. La primera vegada el navegador et demanarà permís."
+          }
+        ]
+      },
+      "estacion": {
+        "title": "Estació en directe",
+        "intro": "Vent mesurat a l'spot, en temps real, on hi ha estació meteorològica.",
+        "items": [
+          {
+            "heading": "Targeta de l'estació",
+            "body": "Sota la taula: vent i ratxa reals, tendència (pujant, baixant o estable), comparació amb la previsió, màxim del dia, temperatura, humitat, pluja, UV i pressió amb el canvi en 3 hores, i la gràfica de 6 hores amb la previsió superposada."
+          },
+          {
+            "heading": "Estat de l'estació",
+            "body": "A dalt de la targeta s'indica quant fa que s'ha actualitzat. Si l'última lectura té més de 10 minuts, apareix com a sense connexió i l'app fa servir la previsió a les targetes de dalt."
+          },
+          {
+            "heading": "Avisos de vent",
+            "body": "La targeta avisa de vent de terra (risc d'allunyar-te de la costa), de ratxes fortes respecte de la mitjana i de quan entra la tèrmica des del mar.",
+            "tip": "Els avisos són un ajut: comprova sempre les condicions a l'aigua."
+          },
+          {
+            "heading": "Pantalla de club",
+            "body": "El botó «EN DIRECTE» al costat del nom del lloc, o el d'ampliar de la targeta, obre el vent en gran per a una tele o el mòbil. La pots posar a pantalla completa i copiar l'enllaç per compartir-lo."
+          },
+          {
+            "heading": "Compartir el vent ara",
+            "body": "La icona de compartir de la targeta envia el vent, la ratxa i la direcció del moment. A l'ordinador el text es copia per enganxar-lo a WhatsApp."
+          },
+          {
+            "heading": "Històric de dies",
+            "body": "Desplega l'històric de dies i tria una data per comparar el vent real amb la previsió: màxims i error mitjà."
+          },
+          {
+            "heading": "Estadístiques de l'spot",
+            "body": "La rosa de vents dels darrers 90 dies i, per mes, quants dies hi ha hagut prou vent durant més de 2 hores."
           }
         ]
       }
