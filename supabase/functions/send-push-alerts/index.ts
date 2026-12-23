@@ -39,8 +39,14 @@ function kmhToKn(kmh: number): number {
 }
 
 // Same rule as the app: wind at 100 m, or at 10 m for the hours with no 100 m value
-// deno-lint-ignore no-explicit-any
-function preferWind100(h: any): void {
+interface WindHourly {
+  wind_speed_10m: (number | null)[];
+  wind_direction_10m: (number | null)[];
+  wind_speed_100m?: (number | null)[];
+  wind_direction_100m?: (number | null)[];
+}
+
+function preferWind100(h: WindHourly | undefined): void {
   const s100 = h?.wind_speed_100m
   if (!Array.isArray(s100)) return
   for (let i = 0; i < s100.length; i++) {

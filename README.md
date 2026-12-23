@@ -14,15 +14,15 @@ Radar de viento y previsión meteorológica para deportes de viento (kitesurf, w
 | UI | Tailwind CSS + shadcn/ui + Framer Motion |
 | Backend / Auth / DB | Supabase (PostgreSQL + GoTrue) |
 | Deploy | GitHub Pages via GitHub Actions |
-| Package manager | Bun |
+| Package manager | npm |
 
 ---
 
 ## Desarrollo local
 
 ```bash
-bun install
-bun run dev
+npm ci
+npm run dev
 ```
 
 La app arranca en `http://localhost:8080`.
@@ -106,10 +106,11 @@ Todas las tablas tienen **RLS** activo: cada usuario solo accede a sus propios d
 
 El deploy es automático al hacer push a `main`. El workflow (`.github/workflows/deploy.yml`):
 
-1. Instala dependencias con Bun
-2. Ejecuta `bun run build`
-3. Copia `dist/index.html` → `dist/404.html` (fix de rutas SPA en GitHub Pages)
-4. Despliega en GitHub Pages
+1. Instala dependencias con `npm ci`
+2. Pasa lint, comprobación de tipos y tests
+3. Ejecuta `npm run build`
+4. Copia `dist/index.html` → `dist/404.html` (fix de rutas SPA en GitHub Pages)
+5. Despliega en GitHub Pages
 
 ---
 

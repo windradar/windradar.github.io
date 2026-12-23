@@ -82,7 +82,7 @@ export default function Profile() {
   const changePassword = async () => {
     if (newPass !== confirmPass) { toast.error(t('profile.passwordMismatch')); return; }
     const parsed = passwordSchema.safeParse(newPass);
-    if (!parsed.success) { toast.error(parsed.error.errors[0].message); return; }
+    if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
     setSavingPass(true);
     const { error } = await supabase.auth.updateUser({ password: parsed.data });
     setSavingPass(false);

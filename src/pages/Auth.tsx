@@ -37,7 +37,7 @@ export default function Auth() {
     try {
       const emailParsed = emailSchema.safeParse(email);
       if (!emailParsed.success) {
-        toast.error(emailParsed.error.errors[0].message);
+        toast.error(emailParsed.error.issues[0].message);
         return;
       }
 
@@ -53,7 +53,7 @@ export default function Auth() {
 
       const passParsed = passwordSchema.safeParse(password);
       if (!passParsed.success) {
-        toast.error(passParsed.error.errors[0].message);
+        toast.error(passParsed.error.issues[0].message);
         return;
       }
 

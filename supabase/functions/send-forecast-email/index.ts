@@ -25,8 +25,14 @@ const CORS_HEADERS = {
 function kmhToKn(kmh: number) { return kmh / 1.852; }
 
 // Same rule as the app: wind at 100 m, or at 10 m for the hours with no 100 m value
-// deno-lint-ignore no-explicit-any
-function preferWind100(h: any): void {
+interface WindHourly {
+  wind_speed_10m: (number | null)[];
+  wind_direction_10m: (number | null)[];
+  wind_speed_100m?: (number | null)[];
+  wind_direction_100m?: (number | null)[];
+}
+
+function preferWind100(h: WindHourly | undefined): void {
   const s100 = h?.wind_speed_100m;
   if (!Array.isArray(s100)) return;
   for (let i = 0; i < s100.length; i++) {
@@ -102,6 +108,12 @@ interface ProfileRow {
   email_notif_range_from: string;
   email_notif_range_to:   string;
   email_notif_min_wind:   number;
+}
+
+interface ScheduledProfile extends ProfileRow {
+  user_id:            string;
+  email_notif_time1:  string;
+  email_notif_time2:  string | null;
 }
 
 interface WxHourly {
@@ -243,9 +255,9 @@ Deno.serve(async (req) => {
   }
 
   // Time check skipped in test mode
-  const toSend = (profiles ?? [])
-    .filter((p: any) => HHMM.test(p.email_notif_range_from ?? '') && HHMM.test(p.email_notif_range_to ?? ''))
-    .filter((p: any) => testUserId ||
+  const toSend = ((profiles ?? []) as ScheduledProfile[])
+    .filter(p => HHMM.test(p.email_notif_range_from ?? '') && HHMM.test(p.email_notif_range_to ?? ''))
+    .filter(p => testUserId ||
       p.email_notif_time1 === currentHour ||
       (p.email_notif_time2 && p.email_notif_time2 === currentHour)
     );
@@ -257,7 +269,7 @@ Deno.serve(async (req) => {
   }
 
   const results: string[] = [];
-  for (const p of toSend as any[]) {
+  for (const p of toSend) {
     // Only the account email, already verified by Supabase Auth: a free-text
     // address would let anyone send our emails to third parties.
     const { data: authData } = await supabase.auth.admin.getUserById(p.user_id);
@@ -270,7 +282,7 @@ Deno.serve(async (req) => {
       const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${p.email_notif_lat}&longitude=${p.email_notif_lon}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_100m,wind_direction_100m,weathercode&wind_speed_unit=kmh&timezone=Europe%2FMadrid&forecast_days=1`;
       const wx   = await (await fetch(wxUrl)).json();
       preferWind100(wx.hourly);
-      const html = buildHtml(p as ProfileRow, wx.hourly as WxHourly, dateLabel);
+      const html = buildHtml(p, wx.hourly as WxHourly, dateLabel);
       const location = String(p.email_notif_location ?? '').replace(/\s+/g, ' ').slice(0, 80);
       const subject = `💨 Previsión ${location} · ${currentHour}`;
 

@@ -28,17 +28,16 @@ Este archivo define el contexto, convenciones y decisiones del proyecto para que
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + shadcn/ui + Framer Motion
 - **Backend:** Supabase (PostgreSQL + GoTrue Auth + Storage)
 - **Deploy:** GitHub Pages vía GitHub Actions (push a `main` despliega automáticamente)
-- **Package manager:** Bun (`bun install`, `bun run dev`, `bun run build`)
-  - En algunos entornos Bun no está en PATH — usar `npx vite` o `node` como alternativa
+- **Package manager:** npm (`npm ci`, `npm run dev`, `npm run build`); `package-lock.json` es el único lockfile
 
 ---
 
 ## Comandos habituales
 
 ```bash
-bun run dev        # Desarrollo local en localhost:8080
-bun run build      # Build de producción en dist/
-bun run test       # Tests con Vitest
+npm run dev        # Desarrollo local en localhost:8080
+npm run build      # Build de producción en dist/
+npm test           # Tests con Vitest
 ```
 
 ---

@@ -35,7 +35,7 @@ export default function ResetPassword() {
     e.preventDefault();
     if (password !== confirm) { toast.error(t('resetPassword.passwordMismatch')); return; }
     const parsed = passwordSchema.safeParse(password);
-    if (!parsed.success) { toast.error(parsed.error.errors[0].message); return; }
+    if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
 
     setSubmitting(true);
     const { error } = await supabase.auth.updateUser({ password: parsed.data });

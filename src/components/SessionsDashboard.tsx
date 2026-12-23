@@ -77,7 +77,8 @@ export function SessionsDashboard({ sessions, onFilteredChange }: {
   const [rangeFrom, setRangeFrom] = useState('');
   const [rangeTo, setRangeTo] = useState('');
 
-  const years = useMemo(() => availableYears(sessions, now.getFullYear()), [sessions]);
+  const thisYear = now.getFullYear();
+  const years = useMemo(() => availableYears(sessions, thisYear), [sessions, thisYear]);
   const filter: PeriodFilter = { mode, year, month, rangeFrom, rangeTo };
 
   const filtered = useMemo(() => filterSessions(sessions, filter),
