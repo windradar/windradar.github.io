@@ -64,7 +64,7 @@ export default function Privacy() {
       <p>El servicio está dirigido a mayores de 16 años (UE) / 13 años (otros). No recopilamos conscientemente datos de menores.</p>
 
       <h2>9. Seguridad</h2>
-      <p>Aplicamos medidas técnicas y organizativas: cifrado en tránsito (HTTPS/TLS), cifrado en reposo, autenticación con contraseña segura (mín. 10 caracteres + verificación HIBP), Row-Level Security en la base de datos y verificación obligatoria de email.</p>
+      <p>Aplicamos medidas técnicas y organizativas: cifrado en tránsito (HTTPS/TLS), cifrado en reposo, autenticación con contraseña segura (mín. 10 caracteres), Row-Level Security en la base de datos y verificación obligatoria de email.</p>
 
       <h2>10. Cambios</h2>
       <p>Podremos actualizar esta política. Los cambios sustanciales se notificarán por email o aviso destacado en la app.</p>
