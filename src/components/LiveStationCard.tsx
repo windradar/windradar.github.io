@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Maximize2, Radio, Share2, WifiOff } from 'lucide-react';
 import { WindVane } from '@/components/WindVane';
 import { WindAlerts } from '@/components/WindAlerts';
-import { StationWindChart } from '@/components/StationWindChart';
+import { StationWindChart } from '@/components/lazy-charts';
 import { useNow } from '@/hooks/useStations';
 import { windColor, windInfo, LANG_LOCALE } from '@/lib/weather-helpers';
 import { useWindUnit, windFromKnots, windFromKmh, formatWind, WIND_UNIT_LABEL } from '@/lib/wind-units';

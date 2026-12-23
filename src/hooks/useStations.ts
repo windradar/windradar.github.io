@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { visibleInterval } from '@/lib/visible-interval';
 import { READING_COLUMNS, type Station, type StationReading } from '@/lib/stations';
 import { startOfLocalDay, type DayStats, type ForecastPoint } from '@/lib/station-stats';
 
@@ -63,7 +64,7 @@ export function useLiveStations(): LiveStations {
         setState({ stations, latest, loaded: true });
 
         // Fallback in case Realtime does not deliver: the station uploads every minute
-        const poll = setInterval(async () => {
+        const stopPoll = visibleInterval(async () => {
           try {
             const fresh = await fetchLatest();
             if (cancelled) return;
@@ -84,7 +85,7 @@ export function useLiveStations(): LiveStations {
             setState(prev => ({ ...prev, latest: { ...prev.latest, [r.station_id]: newer(prev.latest[r.station_id], r) } }));
           })
           .subscribe();
-        cleanup = () => { clearInterval(poll); supabase.removeChannel(channel); };
+        cleanup = () => { stopPoll(); supabase.removeChannel(channel); };
       } catch {
         // Offline or the station tables are not there yet: the app just shows nothing new
         if (!cancelled) setState(prev => (prev.loaded ? prev : { ...prev, loaded: true }));
@@ -139,14 +140,18 @@ export function useStationHistory(stationId: string | null): StationReading[] {
           .subscribe();
 
         // Fallback in case Realtime does not deliver
-        const poll = setInterval(async () => {
+        // Reaches back to the last successful poll, so time spent in the background leaves no gap
+        let polledAt = Date.now();
+        const stopPoll = visibleInterval(async () => {
           try {
-            const from = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+            const started = Date.now();
+            const from = new Date(Math.max(polledAt - 15 * 60 * 1000, started - HISTORY_MS)).toISOString();
             const { data: fresh } = await supabase
               .from('station_readings').select(READING_COLUMNS)
               .eq('station_id', stationId).gte('recorded_at', from)
               .order('recorded_at', { ascending: true });
             if (cancelled || !fresh?.length) return;
+            polledAt = started;
             setReadings(prev => {
               const have = new Set(prev.map(p => p.id));
               const add = fresh.filter(f => !have.has(f.id));
@@ -158,7 +163,7 @@ export function useStationHistory(stationId: string | null): StationReading[] {
             });
           } catch { /* next tick */ }
         }, POLL_MS);
-        cleanup = () => { clearInterval(poll); supabase.removeChannel(channel); };
+        cleanup = () => { stopPoll(); supabase.removeChannel(channel); };
       } catch {
         // Same as above: nothing new is shown
       }
@@ -196,10 +201,10 @@ export function useStationDayStats(stationId: string | null): DayStats | null {
       }
     };
     load();
-    const id = setInterval(load, 5 * 60 * 1000);
+    const stop = visibleInterval(load, 5 * 60 * 1000);
     return () => {
       cancelled = true;
-      clearInterval(id);
+      stop();
     };
   }, [stationId]);
 
@@ -238,10 +243,10 @@ export function useStationForecast(lat: number | null, lon: number | null): Fore
       }
     };
     load();
-    const id = setInterval(load, 30 * 60 * 1000);
+    const stop = visibleInterval(load, 30 * 60 * 1000);
     return () => {
       controller.abort();
-      clearInterval(id);
+      stop();
     };
   }, [lat, lon]);
 

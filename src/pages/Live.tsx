@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Link2, Maximize, Minimize, Radio, WifiOff } from 'lucide-react';
 import { WindVane } from '@/components/WindVane';
 import { WindAlerts } from '@/components/WindAlerts';
-import { StationWindChart } from '@/components/StationWindChart';
+import { StationWindChart } from '@/components/lazy-charts';
 import { useLiveStations, useNow, useStationDayStats, useStationForecast, useStationHistory } from '@/hooks/useStations';
 import { windAlerts } from '@/lib/station-alerts';
 import { copyLink } from '@/lib/share-text';

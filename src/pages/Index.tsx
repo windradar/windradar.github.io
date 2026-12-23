@@ -6,8 +6,6 @@ import { LanguageSelector } from '@/components/LanguageSelector';
 import { WindVane } from '@/components/WindVane';
 import { RecommendedGearCard } from '@/components/RecommendedGearCard';
 import { SearchWithSuggestions } from '@/components/SearchSuggestions';
-import { WindCharts } from '@/components/WindCharts';
-import { WindCompareChart } from '@/components/WindCompareChart';
 import { loadSettings, type AppSettings, type SpotConfig } from '@/components/SettingsPanel';
 import { UserMenu } from '@/components/UserMenu';
 import { WeekForecastChart } from '@/components/WeekForecastChart';
@@ -16,12 +14,12 @@ import { WhatsAppShareModal } from '@/components/WhatsAppShareModal';
 import { FavoritesButton } from '@/components/FavoritesButton';
 import { FavoritesPanel } from '@/components/FavoritesPanel';
 import { LiveStationCard } from '@/components/LiveStationCard';
-import { StationWindChart } from '@/components/StationWindChart';
-import { StationHistoryCard } from '@/components/StationHistoryCard';
+import { StationWindChart, WindCharts, WindCompareChart, StationHistoryCard } from '@/components/lazy-charts';
 import { StationStatsCard } from '@/components/StationStatsCard';
 import { useLiveStations, useNow, useStationDayStats, useStationHistory } from '@/hooks/useStations';
 import { dayMax, directionStability, startOfLocalDay, type ForecastPoint } from '@/lib/station-stats';
-import { nearestStation, isFresh, knToKmh, type Station } from '@/lib/stations';
+import { nearestStation, isFresh, knToKmh } from '@/lib/stations';
+import { loadFeaturedSpot, saveFeaturedSpot, type FeaturedSpot } from '@/lib/featured-spot';
 import { FAVORITES_SYNCED_EVENT } from '@/lib/favorites-sync';
 import { Star, Map as MapIcon, Radio } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -181,7 +179,7 @@ export default function Index() {
   const entryDoneRef = useRef(false);
   const doSearchRef = useRef(doSearch);
   doSearchRef.current = doSearch;
-  const runEntry = useCallback((featured: Station | undefined) => {
+  const runEntry = useCallback((featured: FeaturedSpot | null | undefined) => {
     if (entryDoneRef.current) return;
     entryDoneRef.current = true;
     if (featured) {
@@ -192,8 +190,17 @@ export default function Index() {
     if (last) doSearchRef.current(last.name, last.lat, last.lon);
   }, []);
 
+  // The featured spot seen last time is shown at once, without waiting for the station list
   useEffect(() => {
-    if (live.loaded) runEntry(live.stations.find(s => s.is_featured));
+    const cached = loadFeaturedSpot();
+    if (cached) runEntry(cached);
+  }, [runEntry]);
+
+  useEffect(() => {
+    if (!live.loaded) return;
+    const featured = live.stations.find(s => s.is_featured);
+    if (featured) saveFeaturedSpot(featured);
+    runEntry(featured);
   }, [live.loaded, live.stations, runEntry]);
 
   useEffect(() => {
