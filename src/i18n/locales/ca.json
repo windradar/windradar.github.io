@@ -406,7 +406,7 @@
     "windThresholdAria": "Llindar de vent mínim en nusos",
     "locationPlaceholder": "Ex.: Gavà, Espanya",
     "alertDirs": "Direccions del vent",
-    "alertDirsDesc": "Marca d'on ha de bufar el vent perquè t'avisem (per exemple, SO i OSO per al Garbí). Sense marcar = qualsevol direcció.",
+    "alertDirsDesc": "Marca d'on ha de bufar el vent perquè t'avisem (per exemple, SW i WSW per al Garbí). Sense marcar = qualsevol direcció.",
     "alertDirsAny": "Qualsevol direcció",
     "alertDirsCount_one": "{{count}} direcció",
     "alertDirsCount_other": "{{count}} direccions",
@@ -819,8 +819,8 @@
     "names": {
       "0": "Tramontana", "1": "Gregal NNE", "2": "Gregal", "3": "Gregal ENE",
       "4": "Llevant", "5": "Xaloc ESE", "6": "Xaloc", "7": "Xaloc SSE",
-      "8": "Migjorn", "9": "Garbí SSO", "10": "Garbí", "11": "Garbí OSO",
-      "12": "Ponent", "13": "Mestral ONO", "14": "Mestral", "15": "Tramontana NNO"
+      "8": "Migjorn", "9": "Garbí SSW", "10": "Garbí", "11": "Garbí WSW",
+      "12": "Ponent", "13": "Mestral WNW", "14": "Mestral", "15": "Tramontana NNW"
     }
   },
   "bft": {

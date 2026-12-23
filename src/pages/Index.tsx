@@ -543,7 +543,7 @@ export default function Index() {
           )}
           {lat !== null && (
             <span className="text-[0.65rem] text-muted-foreground sm:text-[0.7rem]">
-              {lat.toFixed(4)}°N {Math.abs(lon!).toFixed(4)}°{lon! < 0 ? 'O' : 'E'}
+              {lat.toFixed(4)}°N {Math.abs(lon!).toFixed(4)}°{lon! < 0 ? 'W' : 'E'}
             </span>
           )}
           <div className="ml-auto flex items-center gap-2">

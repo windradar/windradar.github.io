@@ -5,10 +5,10 @@ export const LANG_LOCALE: Record<string, string> = {
 export const WIND_NAMES = [
   'Tramontana', 'Gregal NNE', 'Gregal', 'Gregal ENE',
   'Llevant', 'Xaloc ESE', 'Xaloc', 'Xaloc SSE',
-  'Migjorn', 'Garbí SSO', 'Garbí', 'Garbí OSO',
-  'Ponent', 'Mestral ONO', 'Mestral', 'Tramontana NNO'
+  'Migjorn', 'Garbí SSW', 'Garbí', 'Garbí WSW',
+  'Ponent', 'Mestral WNW', 'Mestral', 'Tramontana NNW'
 ];
-export const CARD16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+export const CARD16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 
 export function windIndex(deg: number): number {
   const n = ((deg % 360) + 360) % 360;

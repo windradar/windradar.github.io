@@ -122,12 +122,11 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Veleta",
-            "body": "La flecha indica hacia dónde sopla el viento respecto al mar, que queda arriba, con el nombre local y los grados. En spots con estación la flecha oscila cuando la dirección es inestable.",
-            "tip": "La veleta usa los puntos cardinales en notación inglesa: W es oeste."
+            "body": "La flecha indica hacia dónde sopla el viento respecto al mar, que queda arriba, con el nombre local y los grados. En spots con estación la flecha oscila cuando la dirección es inestable."
           },
           {
             "heading": "Tarjeta Viento",
-            "body": "Viento y racha, y debajo la dirección con su nombre local (NO · Mestral). Con estación añade el máximo de hoy; con previsión, el viento mínimo del día."
+            "body": "Viento y racha, y debajo la dirección con su nombre local (NW · Mestral). Con estación añade el máximo de hoy; con previsión, el viento mínimo del día."
           },
           {
             "heading": "Material recomendado",
@@ -159,7 +158,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Mejor ventana",
-            "body": "Encima de la tabla verás la mejor ventana del día elegido: el tramo seguido más largo con viento igual o superior a tu umbral, por ejemplo «de 14 a 18 h · 16–22 kn del SO». Si ninguna hora llega al umbral, se indica el viento máximo del día y a qué hora."
+            "body": "Encima de la tabla verás la mejor ventana del día elegido: el tramo seguido más largo con viento igual o superior a tu umbral, por ejemplo «de 14 a 18 h · 16–22 kn del SW». Si ninguna hora llega al umbral, se indica el viento máximo del día y a qué hora."
           },
           {
             "heading": "AROME HD y el intervalo 15 min",
@@ -188,7 +187,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Dirección del viento",
-            "body": "El texto (SO, 225°, Garbí…) indica de dónde viene el viento, con 16 puntos cardinales (la O es oeste). Las flechas, en la rosa, la tabla y los gráficos, indican hacia dónde sopla."
+            "body": "El texto (SW, 225°, Garbí…) indica de dónde viene el viento, con 16 puntos cardinales (la W es oeste). Las flechas, en la rosa, la tabla y los gráficos, indican hacia dónde sopla."
           }
         ]
       },
@@ -242,7 +241,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Direcciones del viento",
-            "body": "En «Direcciones del viento» marcas en la rosa de dónde tiene que soplar el viento para que el spot funcione, por ejemplo SO y OSO para el Garbí. Solo te avisaremos si hay viento suficiente desde esas direcciones. Sin ninguna marcada, vale cualquier dirección.",
+            "body": "En «Direcciones del viento» marcas en la rosa de dónde tiene que soplar el viento para que el spot funcione, por ejemplo SW y WSW para el Garbí. Solo te avisaremos si hay viento suficiente desde esas direcciones. Sin ninguna marcada, vale cualquier dirección.",
             "tags": [
               "cuenta"
             ]
@@ -657,12 +656,11 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Penell",
-            "body": "La fletxa indica cap on bufa el vent respecte del mar, que queda a dalt, amb el nom local i els graus. Als spots amb estació la fletxa oscil·la quan la direcció és inestable.",
-            "tip": "El penell fa servir els punts cardinals en notació anglesa: W és oest."
+            "body": "La fletxa indica cap on bufa el vent respecte del mar, que queda a dalt, amb el nom local i els graus. Als spots amb estació la fletxa oscil·la quan la direcció és inestable."
           },
           {
             "heading": "Targeta Vent",
-            "body": "Vent i ratxa, i a sota la direcció amb el nom local (NO · Mestral). Amb estació hi afegeix el màxim d'avui; amb previsió, el vent mínim del dia."
+            "body": "Vent i ratxa, i a sota la direcció amb el nom local (NW · Mestral). Amb estació hi afegeix el màxim d'avui; amb previsió, el vent mínim del dia."
           },
           {
             "heading": "Material recomanat",
@@ -694,7 +692,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Millor finestra",
-            "body": "A sobre de la taula veuràs la millor finestra del dia triat: el tram seguit més llarg amb vent igual o superior al teu llindar, per exemple «de 14 a 18 h · 16–22 kn de SO». Si cap hora no arriba al llindar, s'indica el vent màxim del dia i a quina hora."
+            "body": "A sobre de la taula veuràs la millor finestra del dia triat: el tram seguit més llarg amb vent igual o superior al teu llindar, per exemple «de 14 a 18 h · 16–22 kn de SW». Si cap hora no arriba al llindar, s'indica el vent màxim del dia i a quina hora."
           },
           {
             "heading": "AROME HD i l'interval de 15 min",
@@ -723,7 +721,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Direcció del vent",
-            "body": "El text (SO, 225°, Garbí…) indica d'on ve el vent, amb 16 punts cardinals (la O és oest). Les fletxes, a la rosa, la taula i els gràfics, indiquen cap on bufa."
+            "body": "El text (SW, 225°, Garbí…) indica d'on ve el vent, amb 16 punts cardinals (la W és oest). Les fletxes, a la rosa, la taula i els gràfics, indiquen cap on bufa."
           }
         ]
       },
@@ -777,7 +775,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
           },
           {
             "heading": "Direccions del vent",
-            "body": "A «Direccions del vent» marques a la rosa d'on ha de bufar el vent perquè l'spot funcioni, per exemple SO i OSO per al Garbí. Només t'avisarem si hi ha prou vent des d'aquestes direccions. Sense cap de marcada, val qualsevol direcció.",
+            "body": "A «Direccions del vent» marques a la rosa d'on ha de bufar el vent perquè l'spot funcioni, per exemple SW i WSW per al Garbí. Només t'avisarem si hi ha prou vent des d'aquestes direccions. Sense cap de marcada, val qualsevol direcció.",
             "tags": [
               "cuenta"
             ]

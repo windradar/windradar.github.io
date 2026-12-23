@@ -406,7 +406,7 @@
     "windThresholdAria": "Umbral de viento mínimo en nudos",
     "locationPlaceholder": "Ej.: Gavà, España",
     "alertDirs": "Direcciones del viento",
-    "alertDirsDesc": "Marca de dónde tiene que soplar el viento para que te avisemos (por ejemplo, SO y OSO para el Garbí). Sin marcar = cualquier dirección.",
+    "alertDirsDesc": "Marca de dónde tiene que soplar el viento para que te avisemos (por ejemplo, SW y WSW para el Garbí). Sin marcar = cualquier dirección.",
     "alertDirsAny": "Cualquier dirección",
     "alertDirsCount_one": "{{count}} dirección",
     "alertDirsCount_other": "{{count}} direcciones",
@@ -819,8 +819,8 @@
     "names": {
       "0": "Tramontana", "1": "Gregal NNE", "2": "Gregal", "3": "Gregal ENE",
       "4": "Levante", "5": "Siroco ESE", "6": "Siroco", "7": "Siroco SSE",
-      "8": "Mediodía", "9": "Garbí SSO", "10": "Garbí", "11": "Garbí OSO",
-      "12": "Poniente", "13": "Mistral ONO", "14": "Mistral", "15": "Tramontana NNO"
+      "8": "Mediodía", "9": "Garbí SSW", "10": "Garbí", "11": "Garbí WSW",
+      "12": "Poniente", "13": "Mistral WNW", "14": "Mistral", "15": "Tramontana NNW"
     }
   },
   "bft": {

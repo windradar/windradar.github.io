@@ -129,7 +129,7 @@ function SpotRow({ spot, onChange, onDelete }: {
       />
       {spot.lat !== null && spot.lon !== null && (
         <p className="text-[0.62rem] text-muted-foreground">
-          {spot.lat.toFixed(4)}°N {Math.abs(spot.lon).toFixed(4)}°{spot.lon < 0 ? 'O' : 'E'}
+          {spot.lat.toFixed(4)}°N {Math.abs(spot.lon).toFixed(4)}°{spot.lon < 0 ? 'W' : 'E'}
         </p>
       )}
       <div className="flex items-center gap-3 pt-1">

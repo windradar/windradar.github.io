@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-// Same 16-point labels as the rest of the app (O = oeste)
-const SECTORS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+// Same 16-point labels as the rest of the app (W = west)
+const SECTORS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 
 const SIZE = 216;
 const RADIUS = 88;

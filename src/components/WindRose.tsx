@@ -14,9 +14,9 @@ const CARDINALS = [
   { label: 'E', angle: 90 },
   { label: 'SE', angle: 135 },
   { label: 'S', angle: 180 },
-  { label: 'SO', angle: 225 },
-  { label: 'O', angle: 270 },
-  { label: 'NO', angle: 315 },
+  { label: 'SW', angle: 225 },
+  { label: 'W', angle: 270 },
+  { label: 'NW', angle: 315 },
 ];
 
 export function WindRose({ degrees, speed, gustSpeed }: Props) {

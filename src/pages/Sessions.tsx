@@ -325,7 +325,7 @@ export default function Sessions() {
                     {snapshot.map((s) => (
                       <div key={s.hour} className="flex justify-between">
                         <span className="text-muted-foreground">{s.hour}</span>
-                        <span>💨 {fmtKn(s.wind_kn)}{WIND_UNIT_LABEL[unit]} ⚡{fmtKn(s.gust_kn)}{WIND_UNIT_LABEL[unit]} {dirArrow(s.dir_deg)} {s.dir_short} 🌊 {s.wave_m !== null ? s.wave_m.toFixed(1) + 'm' : '—'}</span>
+                        <span>💨 {fmtKn(s.wind_kn)}{WIND_UNIT_LABEL[unit]} ⚡{fmtKn(s.gust_kn)}{WIND_UNIT_LABEL[unit]} {dirArrow(s.dir_deg)} {windInfo(s.dir_deg).short} 🌊 {s.wave_m !== null ? s.wave_m.toFixed(1) + 'm' : '—'}</span>
                       </div>
                     ))}
                   </div>
@@ -442,7 +442,7 @@ export default function Sessions() {
                         {(s.weather_snapshot as Snapshot[]).map((w) => (
                           <div key={w.hour} className="flex justify-between text-muted-foreground">
                             <span>{w.hour}</span>
-                            <span>💨{fmtKn(w.wind_kn)} ⚡{fmtKn(w.gust_kn)} {dirArrow(w.dir_deg)}{w.dir_short} 🌊{w.wave_m !== null ? w.wave_m.toFixed(1) + 'm' : '—'}</span>
+                            <span>💨{fmtKn(w.wind_kn)} ⚡{fmtKn(w.gust_kn)} {dirArrow(w.dir_deg)}{windInfo(w.dir_deg).short} 🌊{w.wave_m !== null ? w.wave_m.toFixed(1) + 'm' : '—'}</span>
                           </div>
                         ))}
                       </div>
