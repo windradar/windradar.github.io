@@ -1,5 +1,5 @@
 // Supabase Edge Function — send-forecast-email
-// Schedule: every hour at :00 (Europe/Madrid timezone aware)
+// Schedule: every hour at :00. Send hours are the spot's local time.
 // Requires env vars: BREVO_API_KEY, FROM_EMAIL, FROM_NAME, CRON_SECRET
 // Auto-injected by Supabase: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY
 //
@@ -55,9 +55,16 @@ function wmoEmoji(code: number) {
   return '☁️';
 }
 
-const CARD16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const CARD16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 function windDir(deg: number) {
   return CARD16[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
+}
+
+// Sector 0-15 (0 = N) of a direction the wind blows FROM; empty/null list = any
+function directionAllowed(deg: number, dirs: number[] | null): boolean {
+  if (!dirs || dirs.length === 0) return true;
+  const sector = Math.round((((deg % 360) + 360) % 360) / 22.5) % 16;
+  return dirs.includes(sector);
 }
 
 const TEST_COOLDOWN_SECONDS = 300;
@@ -78,20 +85,20 @@ function jsonResponse(body: unknown, status = 200) {
   });
 }
 
-function padHour(h: string) { return h.length === 4 ? '0' + h : h; }
-
-function madridHour(date: Date): string {
-  const h = new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'Europe/Madrid',
-    hour: '2-digit',
-    hour12: false,
-  }).format(date);
-  return padHour(h) + ':00';
+// null when the timezone is missing or not a valid IANA name
+function localHourIn(tz: string | null, now: Date): string | null {
+  if (!tz) return null;
+  try {
+    const h = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(now);
+    return `${h.padStart(2, '0')}:00`;
+  } catch {
+    return null;
+  }
 }
 
-function madridDateLabel(date: Date): string {
+function dateLabelIn(tz: string, date: Date): string {
   return new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'Europe/Madrid',
+    timeZone: tz,
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -108,12 +115,14 @@ interface ProfileRow {
   email_notif_range_from: string;
   email_notif_range_to:   string;
   email_notif_min_wind:   number;
+  email_notif_dirs:       number[] | null;
 }
 
 interface ScheduledProfile extends ProfileRow {
   user_id:            string;
   email_notif_time1:  string;
   email_notif_time2:  string | null;
+  email_notif_tz:     string | null;
 }
 
 interface WxHourly {
@@ -137,7 +146,7 @@ function buildHtml(profile: ProfileRow, hourly: WxHourly, dateLabel: string): st
       const wg  = Math.round(kmhToKn(hourly.wind_gusts_10m[i] ?? 0));
       const wd  = windDir(hourly.wind_direction_10m[i] ?? 0);
       const wc  = hourly.weathercode[i] ?? 0;
-      const hot = ws >= threshold;
+      const hot = ws >= threshold && directionAllowed(hourly.wind_direction_10m[i] ?? 0, profile.email_notif_dirs);
       const bg  = hot ? '#d1fae5' : '#f9fafb';
       const fw  = hot ? '700' : '400';
       return `
@@ -168,7 +177,7 @@ function buildHtml(profile: ProfileRow, hourly: WxHourly, dateLabel: string): st
         </p>
         <p style="margin:0 0 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:12px;color:#1e40af">
           Umbral configurado: <strong>${threshold} kn</strong> · Rango horario: ${from} – ${to}<br>
-          Las filas en verde indican viento igual o superior al umbral.
+          Las filas en verde indican viento igual o superior al umbral${profile.email_notif_dirs?.length ? ` y de dirección ${profile.email_notif_dirs.map(s => CARD16[s]).join(', ')}` : ''}.
         </p>
         <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb">
           <thead>
@@ -220,9 +229,7 @@ Deno.serve(async (req) => {
     testUserId = user.id;
   }
 
-  const now         = new Date();
-  const currentHour = madridHour(now);
-  const dateLabel   = madridDateLabel(now);
+  const now = new Date();
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY);
 
@@ -239,7 +246,7 @@ Deno.serve(async (req) => {
 
   let query = supabase
     .from('profiles')
-    .select('user_id, email_notif_location, email_notif_lat, email_notif_lon, email_notif_time1, email_notif_time2, email_notif_range_from, email_notif_range_to, email_notif_min_wind')
+    .select('user_id, email_notif_location, email_notif_lat, email_notif_lon, email_notif_time1, email_notif_time2, email_notif_range_from, email_notif_range_to, email_notif_min_wind, email_notif_tz, email_notif_dirs')
     .eq('email_notif_enabled', true)
     .not('email_notif_lat', 'is', null);
 
@@ -254,37 +261,48 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: 'internal' }, 500);
   }
 
-  // Time check skipped in test mode
-  const toSend = ((profiles ?? []) as ScheduledProfile[])
-    .filter(p => HHMM.test(p.email_notif_range_from ?? '') && HHMM.test(p.email_notif_range_to ?? ''))
-    .filter(p => testUserId ||
-      p.email_notif_time1 === currentHour ||
-      (p.email_notif_time2 && p.email_notif_time2 === currentHour)
-    );
+  const isDue = (p: ScheduledProfile, hour: string) =>
+    !!testUserId || p.email_notif_time1 === hour || p.email_notif_time2 === hour;
 
-  if (!toSend.length) {
-    return new Response(JSON.stringify({ sent: 0, total: 0, hour: currentHour, testMode: !!testUserId }), {
-      status: 200, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+  // Profiles with a known timezone are filtered here, before calling Open-Meteo;
+  // the others are filtered once the forecast tells it
+  const candidates = ((profiles ?? []) as ScheduledProfile[])
+    .filter(p => HHMM.test(p.email_notif_range_from ?? '') && HHMM.test(p.email_notif_range_to ?? ''))
+    .filter(p => {
+      const hour = localHourIn(p.email_notif_tz, now);
+      return !hour || isDue(p, hour);
     });
-  }
 
   const results: string[] = [];
-  for (const p of toSend) {
-    // Only the account email, already verified by Supabase Auth: a free-text
-    // address would let anyone send our emails to third parties.
-    const { data: authData } = await supabase.auth.admin.getUserById(p.user_id);
-    const to = authData?.user?.email_confirmed_at ? authData.user.email : null;
-    if (!to) {
-      results.push(`❌ ${p.user_id}: sin email verificado`);
-      continue;
-    }
+  let due = 0;
+  for (const p of candidates) {
+    let to: string | null | undefined = null;
     try {
-      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${p.email_notif_lat}&longitude=${p.email_notif_lon}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_100m,wind_direction_100m,weathercode&wind_speed_unit=kmh&timezone=Europe%2FMadrid&forecast_days=1`;
+      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${p.email_notif_lat}&longitude=${p.email_notif_lon}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_100m,wind_direction_100m,weathercode&wind_speed_unit=kmh&timezone=auto&forecast_days=1`;
       const wx   = await (await fetch(wxUrl)).json();
+
+      // Profiles saved before the tz column existed
+      let tz = localHourIn(p.email_notif_tz, now) ? p.email_notif_tz! : null;
+      if (!tz) {
+        tz = typeof wx.timezone === 'string' && localHourIn(wx.timezone, now) ? wx.timezone as string : 'Europe/Madrid';
+        await supabase.from('profiles').update({ email_notif_tz: tz }).eq('user_id', p.user_id);
+      }
+      const localHour = localHourIn(tz, now)!;
+      if (!isDue(p, localHour)) continue;
+      due++;
+
+      // Only the account email, already verified by Supabase Auth: a free-text
+      // address would let anyone send our emails to third parties.
+      const { data: authData } = await supabase.auth.admin.getUserById(p.user_id);
+      to = authData?.user?.email_confirmed_at ? authData.user.email : null;
+      if (!to) {
+        results.push(`❌ ${p.user_id}: sin email verificado`);
+        continue;
+      }
       preferWind100(wx.hourly);
-      const html = buildHtml(p, wx.hourly as WxHourly, dateLabel);
+      const html = buildHtml(p, wx.hourly as WxHourly, dateLabelIn(tz, now));
       const location = String(p.email_notif_location ?? '').replace(/\s+/g, ' ').slice(0, 80);
-      const subject = `💨 Previsión ${location} · ${currentHour}`;
+      const subject = `💨 Previsión ${location} · ${localHour}`;
 
       const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
@@ -306,9 +324,9 @@ Deno.serve(async (req) => {
       }
     } catch (e) {
       console.error(`Send error for ${p.user_id}:`, (e as Error).message);
-      results.push(`❌ ${to}: error al enviar`);
+      results.push(`❌ ${to ?? p.user_id}: error al enviar`);
     }
   }
 
-  return jsonResponse({ sent: results.filter(r => r.startsWith('✅')).length, total: toSend.length, results, testMode: !!testUserId });
+  return jsonResponse({ sent: results.filter(r => r.startsWith('✅')).length, total: due, results, testMode: !!testUserId });
 });

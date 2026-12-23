@@ -35,6 +35,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,woff2}"],
+        // Only for link previews: the app never shows it
+        globIgnores: ["og-image.png"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "index.html",
         importScripts: ["push-sw.js"],

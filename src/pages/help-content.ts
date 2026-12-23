@@ -226,7 +226,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "Email con la previsión",
-            "body": "Activa «Envío automático por email», escribe la ubicación y elige una o dos horas de envío y el rango de horas del informe. Llega al email de tu cuenta a esas horas todos los días, haya viento o no; las horas que superan el umbral salen en verde. Las horas de envío son en hora de Madrid.",
+            "body": "Activa «Envío automático por email», escribe la ubicación y elige una o dos horas de envío y el rango de horas del informe. Llega al email de tu cuenta a esas horas todos los días, haya viento o no; las horas que superan el umbral salen en verde; si marcas direcciones del viento, solo las que además soplan de ellas. Las horas de envío son en la hora local de la ubicación.",
             "tip": "El email de la cuenta tiene que estar confirmado. Si no te llega, mira en la carpeta de spam.",
             "tags": [
               "cuenta"
@@ -760,7 +760,7 @@ export const HELP_CONTENT: Record<HelpLang, HelpContent> = {
         "items": [
           {
             "heading": "Correu amb la previsió",
-            "body": "Activa «Enviament automàtic per correu», escriu la ubicació i tria una o dues hores d'enviament i el rang d'hores de l'informe. Arriba al correu del teu compte a aquestes hores cada dia, hi hagi vent o no; les hores que superen el llindar surten en verd. Les hores d'enviament són en hora de Madrid.",
+            "body": "Activa «Enviament automàtic per correu», escriu la ubicació i tria una o dues hores d'enviament i el rang d'hores de l'informe. Arriba al correu del teu compte a aquestes hores cada dia, hi hagi vent o no; les hores que superen el llindar surten en verd; si marques direccions del vent, només les que a més bufen d'elles. Les hores d'enviament són en l'hora local de la ubicació.",
             "tags": [
               "cuenta"
             ],

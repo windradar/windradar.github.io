@@ -31,6 +31,7 @@ export interface AppSettings {
   emailTime2: string;
   emailRangeFrom: string;
   emailRangeTo: string;
+  emailDirs: number[];
   whatsappAlertEnabled: boolean;
   callmebotApiKey: string;
   whatsappAlertLocation: string;
@@ -54,6 +55,7 @@ const defaultSettings: AppSettings = {
   emailTime2: '',
   emailRangeFrom: '06:00',
   emailRangeTo: '20:00',
+  emailDirs: [],
   whatsappAlertEnabled: false,
   callmebotApiKey: '',
   whatsappAlertLocation: '',
@@ -195,7 +197,7 @@ export function SettingsPanel({
       try {
         const { data } = await supabase
           .from('profiles')
-          .select('email_notif_enabled, email_notif_location, email_notif_time1, email_notif_time2, email_notif_range_from, email_notif_range_to, whatsapp_alert_enabled, callmebot_apikey, whatsapp_alert_location, whatsapp_alert_time1, whatsapp_alert_time2, whatsapp_alert_range_from, whatsapp_alert_range_to, whatsapp_alert_dirs')
+          .select('email_notif_enabled, email_notif_location, email_notif_time1, email_notif_time2, email_notif_range_from, email_notif_range_to, email_notif_dirs, whatsapp_alert_enabled, callmebot_apikey, whatsapp_alert_location, whatsapp_alert_time1, whatsapp_alert_time2, whatsapp_alert_range_from, whatsapp_alert_range_to, whatsapp_alert_dirs')
           .eq('user_id', user.id)
           .single();
         if (data) {
@@ -207,6 +209,7 @@ export function SettingsPanel({
             emailTime2:            data.email_notif_time2 ?? '',
             emailRangeFrom:        data.email_notif_range_from ?? '06:00',
             emailRangeTo:          data.email_notif_range_to ?? '20:00',
+            emailDirs:             data.email_notif_dirs ?? [],
             whatsappAlertEnabled:  data.whatsapp_alert_enabled ?? false,
             callmebotApiKey:       data.callmebot_apikey ?? '',
             whatsappAlertLocation: data.whatsapp_alert_location ?? '',
@@ -354,6 +357,8 @@ export function SettingsPanel({
           email_notif_time2:         local.emailTime2 || null,
           email_notif_range_from:    local.emailRangeFrom,
           email_notif_range_to:      local.emailRangeTo,
+          email_notif_tz:            emailGeo?.tz ?? null,
+          email_notif_dirs:          local.emailDirs.length ? local.emailDirs : null,
           email_notif_min_wind:      local.minWindKn,
           whatsapp_alert_enabled:    local.whatsappAlertEnabled,
           callmebot_apikey:          local.callmebotApiKey.trim() || null,
@@ -535,6 +540,16 @@ export function SettingsPanel({
                         {ALL_HOURS.map(hr => <option key={hr} value={hr}>{hr}</option>)}
                       </select>
                     </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">{t('settings.alertDirs')}</span>
+                    <p className="text-[0.68rem] text-muted-foreground">{t('settings.emailDirsDesc')}</p>
+                    <DirectionPicker
+                      value={local.emailDirs}
+                      onChange={dirs => update({ emailDirs: dirs })}
+                      disabled={emailLoading}
+                    />
                   </div>
 
                   <div className="rounded-md border border-primary/20 bg-primary/5 p-3 text-[0.67rem] leading-relaxed text-muted-foreground">

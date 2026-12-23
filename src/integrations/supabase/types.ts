@@ -113,9 +113,11 @@ export type Database = {
           email_notif_lon: number | null
           email_notif_min_wind: number
           email_notif_range_from: string
+          email_notif_dirs: number[] | null
           email_notif_range_to: string
           email_notif_time1: string
           email_notif_time2: string | null
+          email_notif_tz: string | null
           id: string
           updated_at: string
           user_id: string
@@ -146,9 +148,11 @@ export type Database = {
           email_notif_lon?: number | null
           email_notif_min_wind?: number
           email_notif_range_from?: string
+          email_notif_dirs?: number[] | null
           email_notif_range_to?: string
           email_notif_time1?: string
           email_notif_time2?: string | null
+          email_notif_tz?: string | null
           id?: string
           updated_at?: string
           user_id: string
@@ -179,9 +183,11 @@ export type Database = {
           email_notif_lon?: number | null
           email_notif_min_wind?: number
           email_notif_range_from?: string
+          email_notif_dirs?: number[] | null
           email_notif_range_to?: string
           email_notif_time1?: string
           email_notif_time2?: string | null
+          email_notif_tz?: string | null
           id?: string
           updated_at?: string
           user_id?: string

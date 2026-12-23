@@ -8,6 +8,9 @@ import ca from './locales/ca.json';
 // LanguageSelector) when they are ready. Listing them let the browser
 // detector switch to a language the selector cannot show.
 
+// Screen readers and browser translation read the language from <html lang>
+i18n.on('languageChanged', lng => { document.documentElement.lang = lng.split('-')[0]; });
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
