@@ -94,6 +94,7 @@ export function RecommendedGearCard({ windKmh, gustKmh }: { windKmh: number; gus
 
   return (
     <m.div
+      data-tour="gear"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       className="relative overflow-hidden rounded-lg border border-border bg-card p-3.5 transition-all hover:-translate-y-0.5 hover:border-primary/50"

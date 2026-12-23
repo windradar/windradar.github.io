@@ -481,10 +481,10 @@ export default function Index() {
               <img src={logoFlow} alt="WindFlowRadar" className="h-8 w-8 rounded-full sm:h-9 sm:w-9" />
               <span className="hidden md:inline font-display text-base font-extrabold tracking-tight sm:text-lg bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">WindFlowRadar</span>
             </div>
-            <div className="hidden min-w-0 flex-1 sm:block">
+            <div data-tour="search" className="hidden min-w-0 flex-1 sm:block">
               <SearchWithSuggestions onSelect={doSearch} showLocate />
             </div>
-            <Link
+            <Link data-tour="map"
               to={lat !== null && lon !== null ? `/map?lat=${lat}&lon=${lon}` : '/map'}
               aria-label={t('map.title')}
               title={t('map.title')}
@@ -492,7 +492,7 @@ export default function Index() {
             >
               <MapIcon className="h-4 w-4" />
             </Link>
-            <FavoritesButton
+            <div data-tour="favorites"><FavoritesButton
               onSelect={doSearch}
               refreshKey={favKey}
               currentSpot={lat !== null && lon !== null ? { name, lat, lon } : null}
@@ -500,23 +500,23 @@ export default function Index() {
                 if (lat !== null && lon !== null) setIsFav(isFavorite(lat, lon));
                 setFavKey(k => k + 1);
               }}
-            />
-            <div className="hidden sm:block">{dateInput}</div>
+            /></div>
+            <div data-tour="date" className="hidden sm:block">{dateInput}</div>
             <div className="flex-1 sm:hidden" />
             <ThemeSelector />
             <LanguageSelector />
-            <UserMenu
+            <div data-tour="menu"><UserMenu
               settings={settings}
               onSettingsChange={setSettings}
               onShareWhatsapp={wx ? () => setWhatsappModalOpen(true) : undefined}
-            />
+            /></div>
           </div>
           {/* Mobile: search and date get their own row instead of squeezing into the first one */}
           <div className="mt-2 flex items-center gap-2 sm:hidden">
-            <div className="min-w-0 flex-1">
+            <div data-tour="search" className="min-w-0 flex-1">
               <SearchWithSuggestions onSelect={doSearch} showLocate />
             </div>
-            {dateInput}
+            <div data-tour="date">{dateInput}</div>
           </div>
         </div>
       </header>
@@ -554,6 +554,7 @@ export default function Index() {
               return featuredStation ? (
                 <Link
                   to="/live"
+                  data-tour="live"
                   title={t('station.liveButton', { name: featuredStation.name })}
                   aria-label={t('station.liveButton', { name: featuredStation.name })}
                   className="flex items-center gap-2 rounded-full border border-[#44cc88]/60 bg-[#44cc88]/10 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-[#44cc88] shadow-[0_0_12px_rgba(68,204,136,0.25)] transition-all hover:border-[#44cc88] hover:bg-[#44cc88]/20 hover:shadow-[0_0_16px_rgba(68,204,136,0.45)] sm:px-3.5 sm:py-1.5 sm:text-xs"
@@ -601,7 +602,7 @@ export default function Index() {
           </div>
         )}
 
-        <FavoritesPanel
+        <div data-tour="spots"><FavoritesPanel
           favorites={favorites}
           thresholdKn={settings.minWindKn}
           fromHour={settings.gridFromHour}
@@ -610,7 +611,7 @@ export default function Index() {
           currentLon={lon}
           onSelect={doSearch}
           live={live}
-        />
+        /></div>
 
         <SectionTitle>{t('index.conditionsTitle')}</SectionTitle>
 
@@ -646,7 +647,7 @@ export default function Index() {
             </div>
           )}
           <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4">
-            <div className="col-span-2 sm:col-span-1 lg:row-span-2">
+            <div data-tour="vane" className="col-span-2 sm:col-span-1 lg:row-span-2">
               <WindVane
                 direction={top.wd}
                 color={windColor(top.ws)}
@@ -665,7 +666,7 @@ export default function Index() {
               waveM={cardData.wh} swellM={cardData.swh} code={cardData.code}
               uv={top.uv} precip={top.prec} isReal={top.isReal}
             />
-            <m.div
+            <m.div data-tour="temp"
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               className="relative col-span-2 flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:col-span-1 sm:p-5"
             >
@@ -697,7 +698,7 @@ export default function Index() {
               )}
             </m.div>
             {liveStation && (
-              <div className="relative col-span-2 flex min-h-[140px] min-w-0 flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 sm:col-span-1 lg:col-span-2">
+              <div data-tour="chart" className="relative col-span-2 flex min-h-[140px] min-w-0 flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 sm:col-span-1 lg:col-span-2">
                 <div className="absolute left-0 right-0 top-0 h-0.5 bg-gradient-to-r from-primary to-transparent opacity-30" />
                 <div className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t('index.windChartCard')}</div>
                 {stationHistory.filter(r => r.wind_speed_kn !== null).length > 1
@@ -705,7 +706,7 @@ export default function Index() {
                   : <div className="text-sm text-muted-foreground">{t('station.statsNoData')}</div>}
               </div>
             )}
-            <div className="col-span-2 sm:col-span-3 lg:col-span-4">
+            <div data-tour="week" className="col-span-2 sm:col-span-3 lg:col-span-4">
               <WeekForecastChart wx={wx} mar={mar} wxDetail={wxDetail} selectedTime={selI !== undefined ? selectedTime : null} onSelectTime={handleSelectTime} />
             </div>
           </div>
@@ -715,7 +716,7 @@ export default function Index() {
         {/* Actions row */}
 
         {/* Table */}
-        <SectionTitle>{t('index.hourlyTitle')} — {humanDate(date, langLocale)}</SectionTitle>
+        <div data-tour="table"><SectionTitle>{t('index.hourlyTitle')} — {humanDate(date, langLocale)}</SectionTitle></div>
         {bestWindow && (
           <div
             className={`mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3.5 py-2.5 text-sm ${
@@ -879,14 +880,14 @@ export default function Index() {
 
         {liveStation && (
           <>
-          <LiveStationCard
+          <div data-tour="station"><LiveStationCard
             station={liveStation}
             latest={live.latest[liveStation.id]}
             history={stationHistory}
             dayStats={stationDay}
             forecast={forecastPoints}
             forecastKmh={h && date === today && curRow >= 0 ? (h.wind_speed_10m[dayIdxs[curRow]] ?? null) : null}
-          />
+          /></div>
           <StationHistoryCard station={liveStation} />
           <StationStatsCard station={liveStation} />
           </>
@@ -895,7 +896,7 @@ export default function Index() {
         {/* Charts */}
         {wx && (
           <>
-            <SectionTitle>{t('index.chartsTitle')}</SectionTitle>
+            <div data-tour="charts"><SectionTitle>{t('index.chartsTitle')}</SectionTitle></div>
             <div className="mb-6 grid grid-cols-1 gap-3.5 md:grid-cols-2">
               <WindCharts wx={wx} mar={mar} wxDetail={wxDetail} />
               {lat !== null && lon !== null && (
@@ -947,7 +948,7 @@ function WindWidget({ ws, wd, wg, wsMin, color, extra }: {
   const gust = formatWind(windFromKmh(wg, unit), unit);
   const min = wsMin !== null ? formatWind(windFromKmh(wsMin, unit), unit) : null;
   return (
-    <m.div
+    <m.div data-tour="wind"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       className="relative flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:p-5"
@@ -990,7 +991,7 @@ function SeaSkyCard({ waveM, swellM, code, uv, precip, isReal }: {
   const value = 'font-display text-3xl font-bold leading-none';
   const unit = 'ml-0.5 text-sm font-normal text-muted-foreground';
   return (
-    <m.div
+    <m.div data-tour="sea"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       className="relative col-span-2 flex flex-col justify-center overflow-hidden rounded-lg border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:col-span-1 sm:p-5"

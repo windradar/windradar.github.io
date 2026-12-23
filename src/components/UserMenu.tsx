@@ -6,8 +6,9 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LogOut, UserCircle, ListChecks, LogIn, Wrench, HelpCircle, Settings } from 'lucide-react';
+import { LogOut, UserCircle, ListChecks, LogIn, Wrench, HelpCircle, Settings, Compass } from 'lucide-react';
 import { SettingsPanel, type AppSettings } from '@/components/SettingsPanel';
+import { replayTour } from '@/lib/tour';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 
 interface UserMenuProps {
@@ -24,6 +25,16 @@ export function UserMenu({ settings, onSettingsChange, onShareWhatsapp }: UserMe
 
   if (!user) {
     return (
+      <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={replayTour}
+        aria-label={t('nav.tour')}
+        title={t('nav.tour')}
+        className="flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-border bg-secondary text-foreground transition hover:border-primary hover:text-primary"
+      >
+        <Compass size={15} />
+      </button>
       <Link
         to="/auth"
         aria-label={t('nav.signIn')}
@@ -32,6 +43,7 @@ export function UserMenu({ settings, onSettingsChange, onShareWhatsapp }: UserMe
         <LogIn size={14} />
         <span className="hidden sm:inline">{t('nav.signIn')}</span>
       </Link>
+      </div>
     );
   }
 
@@ -67,6 +79,9 @@ export function UserMenu({ settings, onSettingsChange, onShareWhatsapp }: UserMe
           )}
           <DropdownMenuItem onClick={() => navigate('/help')}>
             <HelpCircle className="mr-2 h-4 w-4" /> {t('nav.help')}
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={replayTour}>
+            <Compass className="mr-2 h-4 w-4" /> {t('nav.tour')}
           </DropdownMenuItem>
           {onShareWhatsapp && (
             <>

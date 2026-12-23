@@ -118,7 +118,7 @@ export default function Help() {
       </div>
 
       <div className="mx-auto max-w-5xl px-4 py-8 lg:flex lg:gap-10">
-        <aside className="hidden lg:block lg:w-52 lg:shrink-0">
+        <aside data-tour="help-contents" className="hidden lg:block lg:w-52 lg:shrink-0">
           <nav className="sticky top-20 space-y-1" aria-label={ui.contents}>
             <p className="mb-3 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">{ui.contents}</p>
             {sections.map(s => (
@@ -140,7 +140,7 @@ export default function Help() {
             <p className="mt-1 text-sm text-muted-foreground">{ui.subtitle}</p>
           </div>
 
-          <div className="relative">
+          <div data-tour="help-search" className="relative">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
@@ -162,7 +162,7 @@ export default function Help() {
           </div>
 
           {!q && (
-            <nav className="flex flex-wrap gap-2 lg:hidden" aria-label={ui.contents}>
+            <nav data-tour="help-contents" className="flex flex-wrap gap-2 lg:hidden" aria-label={ui.contents}>
               {sections.map(s => (
                 <a
                   key={s.id}

@@ -84,7 +84,7 @@ export default function Live() {
   const ago = ageMin >= 90 ? t('station.agoHour', { n: Math.round(ageMin / 60) }) : t('station.agoMin', { n: Math.floor(ageMin) });
 
   const bar = (
-    <div className="flex items-center gap-3 px-4 py-3 sm:px-8">
+    <div data-tour="live-actions" className="flex items-center gap-3 px-4 py-3 sm:px-8">
       <Link to="/" className="text-muted-foreground transition-colors hover:text-primary" aria-label={t('station.back')} title={t('station.back')}>
         <ArrowLeft className="h-6 w-6" />
       </Link>
@@ -134,7 +134,7 @@ export default function Live() {
       {bar}
 
       <main className="grid flex-1 grid-cols-1 items-center gap-4 px-4 pb-4 sm:px-8 md:grid-cols-2">
-        <div className="mx-auto w-full">
+        <div data-tour="live-vane" className="mx-auto w-full">
           {reading.wind_dir_deg !== null && (
             <WindVane
               direction={reading.wind_dir_deg}
@@ -146,7 +146,7 @@ export default function Live() {
           )}
         </div>
 
-        <div className={`text-center md:text-left ${online ? '' : 'opacity-60'}`}>
+        <div data-tour="live-wind" className={`text-center md:text-left ${online ? '' : 'opacity-60'}`}>
           <div className="flex items-end justify-center gap-3 md:justify-start">
             <span className="font-mono text-[min(30vw,32vh)] font-bold leading-none" style={{ color: accent }}>
               {show(reading.wind_speed_kn)}
@@ -222,7 +222,7 @@ export default function Live() {
       </main>
 
       {history.length > 1 && (
-        <div className="px-4 pb-6 sm:px-8">
+        <div data-tour="live-chart" className="px-4 pb-6 sm:px-8">
           <StationWindChart history={history} forecast={forecast} aspectRatio={4} big />
         </div>
       )}

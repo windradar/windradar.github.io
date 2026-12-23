@@ -125,7 +125,7 @@ export default function StoryCardEditor() {
 
         <div className="mb-2 flex items-center justify-between gap-3">
           <h1 className="font-display text-2xl font-extrabold"><span aria-hidden="true">🖼️</span> {t('storyCard.title')}</h1>
-          <button
+          <button data-tour="reset"
             onClick={reset}
             className="flex items-center gap-1 rounded-md border border-border px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground">
             <RotateCcw size={14} /> {t('storyCard.reset')}
@@ -134,7 +134,7 @@ export default function StoryCardEditor() {
         <p className="mb-6 text-sm text-muted-foreground">{t('storyCard.intro')}</p>
 
         {/* Plantillas */}
-        <section className="mb-6">
+        <section data-tour="templates" className="mb-6">
           <h2 className="mb-2 text-[0.65rem] font-semibold uppercase tracking-widest text-muted-foreground">
             {t('storyCard.defaultTemplate')}
           </h2>
@@ -171,7 +171,7 @@ export default function StoryCardEditor() {
         </section>
 
         {/* Opciones */}
-        <section className="space-y-5 rounded-lg border border-border bg-card p-4">
+        <section data-tour="options" className="space-y-5 rounded-lg border border-border bg-card p-4">
           <div>
             <h2 className="mb-2 text-[0.65rem] font-semibold uppercase tracking-widest text-muted-foreground">
               {t('storyCard.fields')}

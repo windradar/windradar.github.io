@@ -194,7 +194,7 @@ export default function WindMap() {
           <MapIcon size={16} className="text-primary" aria-hidden /> {t('map.title')}
         </h1>
         {loading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label={t('common.loading')} />}
-        <button
+        <button data-tour="locate"
           onClick={handleLocate}
           disabled={locating}
           aria-label={t('search.locate')}
@@ -205,7 +205,7 @@ export default function WindMap() {
         </button>
       </header>
 
-      <div className="relative min-h-0 flex-1">
+      <div data-tour="mapview" className="relative min-h-0 flex-1">
         <MapContainer
           center={view.center}
           zoom={view.zoom}
@@ -250,7 +250,7 @@ export default function WindMap() {
       </div>
 
       <div className="z-[500] space-y-2 border-t border-border bg-background/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur">
-        <div className="flex items-center gap-3">
+        <div data-tour="time" className="flex items-center gap-3">
           <label htmlFor="wm-hour" className="w-[7.5rem] shrink-0 font-mono text-sm font-bold text-foreground">
             {time ? `${dayLabel} ${time.slice(11, 16)}` : '—'}
           </label>

@@ -263,13 +263,13 @@ export default function Sessions() {
         <div className="mb-6 flex items-center justify-between gap-3">
           <h1 className="font-display text-2xl font-extrabold"><span aria-hidden="true">⛵</span> {t('sessions.title')}</h1>
           <div className="flex items-center gap-2">
-            <Link
+            <Link data-tour="card"
               to="/sessions/card"
               title={t('storyCard.title')}
               className="flex items-center gap-1 rounded-md border border-border bg-secondary px-3 py-2 text-sm font-bold text-foreground hover:bg-secondary/70">
               <LayoutTemplate size={16} /> {t('storyCard.button')}
             </Link>
-            <button
+            <button data-tour="new-session"
               onClick={() => showForm ? (resetForm(), setShowForm(false)) : openNewForm()}
               aria-expanded={showForm}
               className="flex items-center gap-1 rounded-md bg-primary px-3 py-2 text-sm font-bold text-primary-foreground hover:brightness-110">
@@ -377,11 +377,11 @@ export default function Sessions() {
         )}
 
         {!loading && sessions.length > 0 && (
-          <SessionsDashboard sessions={sessions} onFilteredChange={setDisplayedSessions} />
+          <div data-tour="summary"><SessionsDashboard sessions={sessions} onFilteredChange={setDisplayedSessions} /></div>
         )}
 
         {/* List */}
-        <section>
+        <section data-tour="history">
           <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-muted-foreground">{t('sessions.history')}</h2>
 
           {loading ? (

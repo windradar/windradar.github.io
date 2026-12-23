@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ConsentProvider } from "@/hooks/useConsent";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { PageTour } from "@/components/PageTour";
 import { CookieBanner } from "@/components/CookieBanner";
 import { PwaUpdatePrompt } from "@/components/PwaUpdatePrompt";
 import { WindUnitSync } from "@/components/WindUnitSync";
@@ -66,6 +67,7 @@ const App = () => (
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            <PageTour />
             <CookieBanner />
           </AuthProvider>
         </ConsentProvider>

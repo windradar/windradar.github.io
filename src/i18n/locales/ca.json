@@ -150,6 +150,7 @@
     "sessions": "Sessions",
     "materials": "Materials",
     "settings": "Configuració",
+    "tour": "Veure el tour",
     "help": "Ajuda",
     "signIn": "Entrar",
     "signOut": "Tancar sessió",
@@ -835,5 +836,191 @@
     "71": "Neu feble", "73": "Neu mod.", "75": "Neu forta",
     "80": "Ruixats febles", "81": "Ruixats mod.", "82": "Ruixats forts",
     "95": "Tempesta", "96": "Tempesta+calamarsa", "99": "Tempesta forta"
+  },
+  "tour": {
+    "never": "No tornar a mostrar",
+    "prev": "Anterior",
+    "next": "Següent",
+    "done": "Acabar",
+    "home": {
+      "welcome": {
+        "title": "Benvingut a WindFlowRadar",
+        "body": "Un recorregut ràpid per la pantalla principal. Fes servir «Següent» o les fletxes del teclat."
+      },
+      "search": {
+        "title": "Cercar un spot",
+        "body": "Escriu una platja, poble o ciutat. El botó de la diana carrega on ets."
+      },
+      "map": {
+        "title": "Mapa de vent",
+        "body": "El vent de tota la zona amb fletxes, hora a hora per a avui i demà."
+      },
+      "favorites": {
+        "title": "Preferits",
+        "body": "Desa els teus spots i torna-hi amb un toc."
+      },
+      "date": {
+        "title": "Triar el dia",
+        "body": "Des de 7 dies enrere fins a 6 dies endavant."
+      },
+      "menu": {
+        "title": "El teu menú",
+        "body": "Perfil, sessions, material, configuració d'alertes i ajuda. Des d'aquí també pots repetir aquest tour."
+      },
+      "live": {
+        "title": "En directe",
+        "body": "Obre el vent de l'estació en gran, ideal per a una tele o el mòbil."
+      },
+      "spots": {
+        "title": "Els teus spots",
+        "body": "Cada preferit amb el vent d'avui i demà. Els que tenen estació mostren el vent real."
+      },
+      "vane": {
+        "title": "Penell",
+        "body": "Cap on bufa el vent respecte del mar, que queda a dalt."
+      },
+      "wind": {
+        "title": "Vent",
+        "body": "Vent, ratxa i direcció amb el nom local."
+      },
+      "gear": {
+        "title": "Material recomanat",
+        "body": "La vela i la taula que millor encaixen amb el vent i el teu pes. Afegeix el teu material per veure-ho."
+      },
+      "sea": {
+        "title": "Mar i cel",
+        "body": "Alçada d'onada, estat del cel, pluja i mar de fons."
+      },
+      "temp": {
+        "title": "Temperatura",
+        "body": "La de l'aire i la de l'aigua, i la humitat si hi ha estació."
+      },
+      "chart": {
+        "title": "Vent real i ratxa",
+        "body": "El que ha mesurat l'estació les darreres 6 hores."
+      },
+      "week": {
+        "title": "Previsió 7 dies",
+        "body": "Toca una hora i les targetes de dalt mostren aquell moment."
+      },
+      "table": {
+        "title": "Hora a hora",
+        "body": "El detall del dia. Les hores que superen el teu llindar de vent es pinten."
+      },
+      "station": {
+        "title": "Estació en directe",
+        "body": "Vent real, avisos, màxim del dia i, a sota, històric i estadístiques de l'spot."
+      },
+      "charts": {
+        "title": "Gràfics",
+        "body": "Vent, onades i temperatura dels propers dies, i comparació amb una altra data."
+      }
+    },
+    "map": {
+      "view": {
+        "title": "El vent al mapa",
+        "body": "Les fletxes indiquen cap on bufa. Mou i amplia el mapa; els teus preferits surten amb el nom."
+      },
+      "locate": {
+        "title": "La meva ubicació",
+        "body": "Centra el mapa on ets."
+      },
+      "time": {
+        "title": "Hora a hora",
+        "body": "Arrossega la barra per veure com evoluciona el vent avui i demà."
+      }
+    },
+    "live": {
+      "wind": {
+        "title": "Vent en directe",
+        "body": "Vent, ratxa, tendència, avisos i la resta de dades de l'estació."
+      },
+      "vane": {
+        "title": "Penell",
+        "body": "Cap on bufa respecte del mar."
+      },
+      "actions": {
+        "title": "Pantalla de club",
+        "body": "Torna enrere, copia l'enllaç o posa-la a pantalla completa."
+      },
+      "chart": {
+        "title": "Darreres 6 hores",
+        "body": "Vent real i ratxes davant la previsió."
+      }
+    },
+    "sessions": {
+      "new": {
+        "title": "Nova sessió",
+        "body": "Registra lloc, horari, esport, material i notes. L'app hi afegeix les dades meteo."
+      },
+      "card": {
+        "title": "La teva targeta",
+        "body": "Dissenya la imatge amb què comparteixes les sessions."
+      },
+      "summary": {
+        "title": "Resum",
+        "body": "Sessions i hores a l'aigua per esport i material, filtrades per període."
+      },
+      "history": {
+        "title": "Historial",
+        "body": "Les teves sessions, per compartir-les, editar-les o esborrar-les."
+      }
+    },
+    "card": {
+      "templates": {
+        "title": "Plantilles",
+        "body": "Tria la plantilla per defecte en compartir."
+      },
+      "options": {
+        "title": "Dades i disseny",
+        "body": "Quines dades es mostren, on i com s'alineen. Ho pots provar amb una foto."
+      },
+      "reset": {
+        "title": "Restablir",
+        "body": "Torna al disseny original."
+      }
+    },
+    "materials": {
+      "sports": {
+        "title": "Esports",
+        "body": "Crea els teus esports: Windsurf, Kitesurf, Wing…"
+      },
+      "slots": {
+        "title": "El teu material",
+        "body": "Veles, taules i la resta, amb les hores d'ús i revisions. Indica tipus i mida per rebre recomanacions."
+      }
+    },
+    "profile": {
+      "account": {
+        "title": "El teu compte",
+        "body": "Email i nom o àlies."
+      },
+      "preferences": {
+        "title": "Preferències",
+        "body": "Unitats de vent i el teu pes, que afina el material recomanat."
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "body": "El contacte amb qui comparteixes la previsió."
+      },
+      "password": {
+        "title": "Contrasenya",
+        "body": "Canvia-la o demana un email per restablir-la."
+      },
+      "delete": {
+        "title": "Eliminar el compte",
+        "body": "Esborra totes les teves dades. No es pot desfer."
+      }
+    },
+    "help": {
+      "search": {
+        "title": "Cercar a l'ajuda",
+        "body": "Escriu una paraula i veuràs només el que hi té relació."
+      },
+      "contents": {
+        "title": "Contingut",
+        "body": "Salta directament a la secció que t'interessi."
+      }
+    }
   }
 }

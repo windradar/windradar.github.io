@@ -140,7 +140,7 @@ export default function Profile() {
         <h1 className="mb-6 font-display text-2xl font-extrabold">👤 {t('profile.title')}</h1>
 
         {/* Account */}
-        <section className="mb-6 rounded-xl border border-border bg-card p-5">
+        <section data-tour="account" className="mb-6 rounded-xl border border-border bg-card p-5">
           <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider">{t('profile.accountData')}</h2>
           <div className="space-y-3">
             <div>
@@ -157,7 +157,7 @@ export default function Profile() {
         </section>
 
         {/* Preferences */}
-        <section className="mb-6 rounded-xl border border-border bg-card p-5">
+        <section data-tour="preferences" className="mb-6 rounded-xl border border-border bg-card p-5">
           <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider">{t('profile.preferences')}</h2>
           <div className="space-y-4">
             <div>
@@ -206,7 +206,7 @@ export default function Profile() {
         </section>
 
         {/* WhatsApp */}
-        <section className="mb-6 rounded-xl border border-border bg-card p-5">
+        <section data-tour="whatsapp" className="mb-6 rounded-xl border border-border bg-card p-5">
           <h2 className="mb-1 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider">
             <MessageCircle size={15} className="text-green-500" aria-hidden="true" /> {t('profile.whatsappTitle')}
           </h2>
@@ -244,7 +244,7 @@ export default function Profile() {
         </section>
 
         {/* Change password */}
-        <section className="mb-6 rounded-xl border border-border bg-card p-5">
+        <section data-tour="password" className="mb-6 rounded-xl border border-border bg-card p-5">
           <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider">{t('profile.changePassword')}</h2>
           <div className="space-y-3">
             <input type="password" autoComplete="new-password" aria-label={t('profile.newPassword')} placeholder={t('profile.newPassword')} value={newPass} onChange={e => setNewPass(e.target.value)}
@@ -266,7 +266,7 @@ export default function Profile() {
         </section>
 
         {/* Delete account */}
-        <section className="mb-6 rounded-xl border border-destructive/40 bg-destructive/5 p-5">
+        <section data-tour="delete" className="mb-6 rounded-xl border border-destructive/40 bg-destructive/5 p-5">
           <h2 className="mb-1 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-destructive">
             <TriangleAlert size={15} aria-hidden="true" /> {t('profile.deleteAccount')}
           </h2>

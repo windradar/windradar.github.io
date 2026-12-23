@@ -150,6 +150,7 @@
     "sessions": "Sesiones",
     "materials": "Materiales",
     "settings": "Configuración",
+    "tour": "Ver tour",
     "help": "Ayuda",
     "signIn": "Entrar",
     "signOut": "Cerrar sesión",
@@ -835,5 +836,191 @@
     "71": "Nieve débil", "73": "Nieve mod.", "75": "Nieve fuerte",
     "80": "Chubascos débiles", "81": "Chubascos mod.", "82": "Chubascos fuertes",
     "95": "Tormenta", "96": "Tormenta+granizo", "99": "Tormenta fuerte"
+  },
+  "tour": {
+    "never": "No volver a mostrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "done": "Terminar",
+    "home": {
+      "welcome": {
+        "title": "Bienvenido a WindFlowRadar",
+        "body": "Un recorrido rápido por la pantalla principal. Usa «Siguiente» o las flechas del teclado."
+      },
+      "search": {
+        "title": "Buscar un spot",
+        "body": "Escribe una playa, pueblo o ciudad. El botón de la diana carga donde estás."
+      },
+      "map": {
+        "title": "Mapa de viento",
+        "body": "El viento de toda la zona con flechas, hora a hora para hoy y mañana."
+      },
+      "favorites": {
+        "title": "Favoritos",
+        "body": "Guarda tus spots y vuelve a ellos con un toque."
+      },
+      "date": {
+        "title": "Elegir el día",
+        "body": "Desde 7 días atrás hasta 6 días adelante."
+      },
+      "menu": {
+        "title": "Tu menú",
+        "body": "Perfil, sesiones, material, configuración de alertas y ayuda. Desde aquí también puedes repetir este tour."
+      },
+      "live": {
+        "title": "En vivo",
+        "body": "Abre el viento de la estación en grande, ideal para una tele o el móvil."
+      },
+      "spots": {
+        "title": "Tus spots",
+        "body": "Cada favorito con el viento de hoy y mañana. Los que tienen estación muestran el viento real."
+      },
+      "vane": {
+        "title": "Veleta",
+        "body": "Hacia dónde sopla el viento respecto al mar, que queda arriba."
+      },
+      "wind": {
+        "title": "Viento",
+        "body": "Viento, racha y dirección con su nombre local."
+      },
+      "gear": {
+        "title": "Material recomendado",
+        "body": "La vela y la tabla que mejor encajan con el viento y tu peso. Añade tu material para verlo."
+      },
+      "sea": {
+        "title": "Mar y cielo",
+        "body": "Altura de ola, estado del cielo, lluvia y mar de fondo."
+      },
+      "temp": {
+        "title": "Temperatura",
+        "body": "La del aire y la del agua, y la humedad si hay estación."
+      },
+      "chart": {
+        "title": "Viento real y racha",
+        "body": "Lo medido por la estación en las últimas 6 horas."
+      },
+      "week": {
+        "title": "Previsión 7 días",
+        "body": "Toca una hora y las tarjetas de arriba muestran ese momento."
+      },
+      "table": {
+        "title": "Hora a hora",
+        "body": "El detalle del día. Las horas que superan tu umbral de viento se colorean."
+      },
+      "station": {
+        "title": "Estación en directo",
+        "body": "Viento real, avisos, máximo del día y, debajo, histórico y estadísticas del spot."
+      },
+      "charts": {
+        "title": "Gráficos",
+        "body": "Viento, olas y temperatura de los próximos días, y comparación con otra fecha."
+      }
+    },
+    "map": {
+      "view": {
+        "title": "El viento en el mapa",
+        "body": "Las flechas indican hacia dónde sopla. Mueve y amplía el mapa; tus favoritos salen con su nombre."
+      },
+      "locate": {
+        "title": "Mi ubicación",
+        "body": "Centra el mapa donde estás."
+      },
+      "time": {
+        "title": "Hora a hora",
+        "body": "Arrastra la barra para ver cómo evoluciona el viento hoy y mañana."
+      }
+    },
+    "live": {
+      "wind": {
+        "title": "Viento en directo",
+        "body": "Viento, racha, tendencia, avisos y el resto de datos de la estación."
+      },
+      "vane": {
+        "title": "Veleta",
+        "body": "Hacia dónde sopla respecto al mar."
+      },
+      "actions": {
+        "title": "Pantalla de club",
+        "body": "Vuelve atrás, copia el enlace o ponla a pantalla completa."
+      },
+      "chart": {
+        "title": "Últimas 6 horas",
+        "body": "Viento real y rachas frente a la previsión."
+      }
+    },
+    "sessions": {
+      "new": {
+        "title": "Nueva sesión",
+        "body": "Registra lugar, horario, deporte, material y notas. La app añade los datos meteo."
+      },
+      "card": {
+        "title": "Tu tarjeta",
+        "body": "Diseña la imagen con la que compartes tus sesiones."
+      },
+      "summary": {
+        "title": "Resumen",
+        "body": "Sesiones y horas en el agua por deporte y material, filtradas por periodo."
+      },
+      "history": {
+        "title": "Historial",
+        "body": "Tus sesiones, para compartirlas, editarlas o borrarlas."
+      }
+    },
+    "card": {
+      "templates": {
+        "title": "Plantillas",
+        "body": "Elige la plantilla por defecto al compartir."
+      },
+      "options": {
+        "title": "Datos y diseño",
+        "body": "Qué datos se muestran, dónde y cómo se alinean. Puedes probarlo con una foto."
+      },
+      "reset": {
+        "title": "Restablecer",
+        "body": "Vuelve al diseño original."
+      }
+    },
+    "materials": {
+      "sports": {
+        "title": "Deportes",
+        "body": "Crea tus deportes: Windsurf, Kitesurf, Wing…"
+      },
+      "slots": {
+        "title": "Tu material",
+        "body": "Velas, tablas y demás, con sus horas de uso y revisiones. Indica tipo y tamaño para recibir recomendaciones."
+      }
+    },
+    "profile": {
+      "account": {
+        "title": "Tu cuenta",
+        "body": "Email y nombre o alias."
+      },
+      "preferences": {
+        "title": "Preferencias",
+        "body": "Unidades de viento y tu peso, que afina el material recomendado."
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "body": "El contacto al que compartes la previsión."
+      },
+      "password": {
+        "title": "Contraseña",
+        "body": "Cámbiala o pide un email para restablecerla."
+      },
+      "delete": {
+        "title": "Eliminar cuenta",
+        "body": "Borra todos tus datos. No se puede deshacer."
+      }
+    },
+    "help": {
+      "search": {
+        "title": "Buscar en la ayuda",
+        "body": "Escribe una palabra y verás solo lo relacionado."
+      },
+      "contents": {
+        "title": "Contenido",
+        "body": "Salta directamente a la sección que te interese."
+      }
+    }
   }
 }
